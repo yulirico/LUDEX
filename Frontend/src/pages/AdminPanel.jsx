@@ -10,6 +10,7 @@ export default function AdminPanel() {
   const [form, setForm] = useState({ username: '', password: '', full_name: '', role: 'student', group_name: '6-A' });
   const [error, setError] = useState('');
   const [msg, setMsg] = useState('');
+  const [editingChallenge, setEditingChallenge] = useState(null);
 
   function loadUsers() { api.adminUsers().then(r => setUsers(r.users)); }
   function loadContent() { api.adminContent().then(setContent); }
@@ -106,11 +107,42 @@ export default function AdminPanel() {
           {content.levels.map(l => (
             <div key={l.id} style={{ marginBottom: 14 }}>
               <b>{l.title}</b> <span className="tag">{l.game_id}</span>
-              <ul>
-                {content.challenges.filter(c => c.level_id === l.id).map(c => (
-                  <li key={c.id} style={{ fontSize: 13 }}>{c.prompt}</li>
-                ))}
-              </ul>
+              {content.challenges.filter(c => c.level_id === l.id).map(c => (
+                <div key={c.id} className="card" style={{ margin: '10px 0' }}>
+                  {editingChallenge?.id === c.id ? (
+                    <div>
+                      <label>Pregunta</label>
+                      <input value={editingChallenge.prompt} onChange={e => setEditingChallenge(v => ({ ...v, prompt: e.target.value }))} />
+                      <label>Explicación</label>
+                      <input value={editingChallenge.explanation} onChange={e => setEditingChallenge(v => ({ ...v, explanation: e.target.value }))} />
+                      <label>Puntos</label>
+                      <input type="number" min="1" max="1000" value={editingChallenge.points} onChange={e => setEditingChallenge(v => ({ ...v, points: Number(e.target.value) }))} />
+                      <div className="btns">
+                        <button type="button" className="btn ghost" onClick={() => setEditingChallenge(null)}>Cancelar</button>
+                        <button type="button" className="btn primary" onClick={async () => {
+                          try {
+                            await api.adminUpdateChallenge(c.id, {
+                              prompt: editingChallenge.prompt,
+                              explanation: editingChallenge.explanation,
+                              points: editingChallenge.points
+                            });
+                            setEditingChallenge(null);
+                            setMsg('Reto actualizado correctamente.');
+                            loadContent();
+                          } catch (err) { setError(err.message); }
+                        }}>Guardar</button>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10 }}>
+                        <span style={{ fontSize: 13 }}>{c.prompt}</span>
+                        <button className="btn ghost" onClick={() => setEditingChallenge({ ...c })}>Editar</button>
+                      </div>
+                    </>
+                  )}
+                </div>
+              ))}
             </div>
           ))}
         </div>

@@ -24,65 +24,124 @@ export default function Practice() {
 // ---------------- Ajedrez ----------------
 function ChessPractice({ level }) {
   const gameRef = useRef(new Chess());
+  const botTimerRef = useRef(null);
   const [, setTick] = useState(0);
   const [selected, setSelected] = useState(null);
   const [lastMove, setLastMove] = useState(null);
+  const [isThinking, setIsThinking] = useState(false);
+  const [capturedByWhite, setCapturedByWhite] = useState([]);
+  const [capturedByBlack, setCapturedByBlack] = useState([]);
   const [message, setMessage] = useState('Tu turno con las piezas blancas.');
   const navigate = useNavigate();
 
   function forceRender() { setTick(t => t + 1); }
 
+  useEffect(() => () => window.clearTimeout(botTimerRef.current), []);
+
   function legalTargetsFrom(square) {
     return gameRef.current.moves({ square, verbose: true }).map(m => m.to);
   }
 
-  function botMove() {
-    const game = gameRef.current;
-    if (game.isGameOver()) return;
-    const moves = game.moves({ verbose: true });
-    if (!moves.length) return;
-    const pick = moves[Math.floor(Math.random() * moves.length)];
-    game.move({ from: pick.from, to: pick.to, promotion: 'q' });
-    setLastMove({ from: pick.from, to: pick.to });
-    forceRender();
-    if (game.isCheckmate()) setMessage('Jaque mate de las negras. ¡Vuelve a intentarlo!');
-    else if (game.isCheck()) setMessage('¡Cuidado, estás en jaque!');
-    else setMessage('Tu turno con las piezas blancas.');
+  function finishGame(game, winnerMessage) {
+    if (game.isCheckmate()) {
+      setMessage(winnerMessage);
+      setIsThinking(false);
+      return true;
+    }
+    if (game.isDraw()) {
+      setMessage(game.isStalemate() ? '¡Tablas! El rey no está en jaque, pero no hay movimientos legales.' : '¡Partida empatada! Buen esfuerzo.');
+      setIsThinking(false);
+      return true;
+    }
+    if (game.isCheck()) setMessage('¡Jaque! Busca una jugada para proteger al rey.');
+    return false;
   }
 
-  function onSquareClick(sq) {
+  function botMove() {
     const game = gameRef.current;
-    if (game.isGameOver()) return;
-    if (game.turn() !== 'w') return;
-
-    if (selected) {
-      if (selected === sq) { setSelected(null); return; }
-      const targets = legalTargetsFrom(selected);
-      if (targets.includes(sq)) {
-        try {
-          game.move({ from: selected, to: sq, promotion: 'q' });
-          setLastMove({ from: selected, to: sq });
-          setSelected(null);
-          forceRender();
-          if (game.isCheckmate()) { setMessage('¡Jaque mate! Ganaste esta práctica.'); return; }
-          setMessage('Buena jugada. Pensando la respuesta…');
-          setTimeout(botMove, 500);
-          return;
-        } catch (e) { /* movimiento inválido, ignorar */ }
-      }
-      const piece = game.get(sq);
-      if (piece && piece.color === 'w') { setSelected(sq); return; }
-      setSelected(null);
-    } else {
-      const piece = game.get(sq);
-      if (piece && piece.color === 'w') setSelected(sq);
+    if (game.isGameOver()) {
+      setIsThinking(false);
+      return;
+    }
+    const moves = game.moves({ verbose: true });
+    if (!moves.length) {
+      setIsThinking(false);
+      return;
+    }
+    const scoredMoves = moves.map(move => ({
+      move,
+      score: (move.captured ? 2 : 0) + (move.promotion ? 1 : 0) + (move.san.includes('+') || move.san.includes('#') ? 1 : 0)
+    })).sort((a, b) => b.score - a.score);
+    const bestScore = scoredMoves[0].score;
+    const choices = scoredMoves.filter(entry => entry.score === bestScore).slice(0, 4);
+    const pick = choices[Math.floor(Math.random() * choices.length)].move;
+    const playedMove = game.move({ from: pick.from, to: pick.to, promotion: 'q' });
+    if (playedMove.captured) setCapturedByBlack(captured => [...captured, playedMove.captured]);
+    setLastMove({ from: pick.from, to: pick.to });
+    forceRender();
+    if (!finishGame(game, 'Jaque mate de las negras. ¡Reinicia y vuelve a intentarlo!')) {
+      setIsThinking(false);
+      if (!game.isCheck()) setMessage('Tu turno. ¿Qué plan vas a probar ahora?');
     }
   }
 
+  function scheduleBotMove() {
+    setIsThinking(true);
+    setMessage('¡Buena jugada! El rival está pensando…');
+    botTimerRef.current = window.setTimeout(botMove, 550);
+  }
+
+  function makeMove(from, to) {
+    const game = gameRef.current;
+    if (game.isGameOver() || game.turn() !== 'w' || isThinking) return false;
+    if (!legalTargetsFrom(from).includes(to)) return false;
+
+    try {
+      const move = game.move({ from, to, promotion: 'q' });
+      if (move.captured) setCapturedByWhite(captured => [...captured, move.captured]);
+      setLastMove({ from: move.from, to: move.to });
+      setSelected(null);
+      forceRender();
+      if (finishGame(game, '¡Jaque mate! Ganaste esta práctica.')) return true;
+      scheduleBotMove();
+      return true;
+    } catch (error) {
+      setSelected(null);
+      setMessage('Esa jugada no es posible. Prueba con una casilla iluminada.');
+      return false;
+    }
+  }
+
+  function onSquareClick(square) {
+    const game = gameRef.current;
+    if (game.isGameOver() || game.turn() !== 'w' || isThinking) return;
+    if (selected && legalTargetsFrom(selected).includes(square)) {
+      makeMove(selected, square);
+      return;
+    }
+    const piece = game.get(square);
+    if (piece?.color === 'w') {
+      setSelected(current => current === square ? null : square);
+      setMessage('Elige una casilla iluminada para mover.');
+      return;
+    }
+    setSelected(null);
+  }
+
+  function onPieceDragStart(square) {
+    if (gameRef.current.turn() !== 'w' || isThinking || gameRef.current.isGameOver()) return;
+    setSelected(square);
+    setMessage('Suelta la pieza en una casilla iluminada.');
+  }
+
   function resetBoard() {
+    window.clearTimeout(botTimerRef.current);
     gameRef.current = new Chess();
     setSelected(null);
     setLastMove(null);
+    setIsThinking(false);
+    setCapturedByWhite([]);
+    setCapturedByBlack([]);
     setMessage('Tu turno con las piezas blancas.');
     forceRender();
   }
@@ -93,24 +152,58 @@ function ChessPractice({ level }) {
   }
 
   const targets = selected ? legalTargetsFrom(selected) : [];
+  const moveHistory = gameRef.current.history();
+  const playerTurn = gameRef.current.turn() === 'w';
+  const gameOver = gameRef.current.isGameOver();
 
   return (
     <>
       <div className="crumb">Ajedrez › {level.title} › <b>Practica</b></div>
       <div className="page">
         <div className="chess-wrap">
-          <ChessBoard chess={gameRef.current} selected={selected} legalTargets={targets} lastMove={lastMove} onSquareClick={onSquareClick} />
+          <div className="chess-board-column">
+            <div className="chess-board-heading">
+              <span className="turn-indicator"><i className={playerTurn ? 'white-turn' : 'black-turn'} />{gameOver ? 'Partida terminada' : isThinking ? 'Rival pensando' : playerTurn ? 'Tu turno · Blancas' : 'Turno del rival · Negras'}</span>
+              <span className="move-count">Jugada {gameRef.current.moveNumber()}</span>
+            </div>
+            <ChessBoard
+              chess={gameRef.current}
+              selected={selected}
+              legalTargets={targets}
+              lastMove={lastMove}
+              onSquareClick={onSquareClick}
+              onPieceDragStart={onPieceDragStart}
+              onSquareDrop={square => selected && makeMove(selected, square)}
+              canMove={playerTurn && !isThinking && !gameOver}
+            />
+            <p className="board-help">Arrastra una pieza o tócala y luego elige una casilla iluminada.</p>
+          </div>
           <div style={{ flex: 1, minWidth: 220 }}>
-            <div className="card">
-              <b>{gameRef.current.turn() === 'w' ? 'Tu turno' : 'Turno de las negras'}</b>
-              <p style={{ margin: '8px 0 0' }}>{message}</p>
+            <div className={`card chess-message${isThinking ? ' thinking' : ''}`}>
+              <span className="tag teal">{isThinking ? '🤔 Pensando' : gameOver ? '🏁 Final' : '♟ En juego'}</span>
+              <p style={{ margin: '10px 0 0' }}>{message}</p>
             </div>
             <div className="card">
               <span className="tag teal">Recuerda</span>
               <p style={{ margin: '8px 0 0' }}>{level.math_connection}</p>
             </div>
+            <div className="card captured-card">
+              <b>Capturas</b>
+              <p><span>Las tuyas:</span> {capturedByWhite.length ? capturedByWhite.map((piece, index) => <span key={index} className="captured-piece">{'♚♛♜♝♞♟'['kqrbnp'.indexOf(piece)]}</span>) : '—'}</p>
+              <p><span>Del rival:</span> {capturedByBlack.length ? capturedByBlack.map((piece, index) => <span key={index} className="captured-piece black-captured">{'♚♛♜♝♞♟'['kqrbnp'.indexOf(piece)]}</span>) : '—'}</p>
+            </div>
+            <div className="card move-history">
+              <b>Últimas jugadas</b>
+              {moveHistory.length === 0 ? <p>¡Haz la primera jugada!</p> : (
+                <ol>
+                  {Array.from({ length: Math.ceil(moveHistory.length / 2) }, (_, index) => (
+                    <li key={index}><span>{index + 1}.</span> {moveHistory[index * 2]} {moveHistory[index * 2 + 1] || '…'}</li>
+                  )).slice(-5)}
+                </ol>
+              )}
+            </div>
             <div className="btns">
-              <button className="btn ghost" onClick={resetBoard}>Reiniciar partida</button>
+              <button className="btn ghost" onClick={resetBoard}>↻ Reiniciar partida</button>
               <Link className="btn ghost" to="/">Volver al mapa</Link>
               <button className="btn primary" onClick={finish}>Ir al reto</button>
             </div>

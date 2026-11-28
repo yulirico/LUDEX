@@ -4,15 +4,17 @@ const jwt = require('jsonwebtoken');
 const db = require('../db');
 const { requireAuth, JWT_SECRET } = require('../middleware/auth');
 const asyncHandler = require('../middleware/asyncHandler');
+const { cleanText } = require('../middleware/validate');
 
 const router = express.Router();
 
 router.post('/login', asyncHandler(async (req, res) => {
   const { username, password } = req.body || {};
-  if (!username || !password) {
+  const cleanUsername = cleanText(username, 100);
+  if (!cleanUsername || typeof password !== 'string' || password.length < 1 || password.length > 200) {
     return res.status(400).json({ error: 'Usuario y contraseña son obligatorios' });
   }
-  const user = await db.prepare('SELECT * FROM users WHERE username = ?').get(username.trim());
+  const user = await db.prepare('SELECT * FROM users WHERE username = ?').get(cleanUsername);
   const passwordMatches = user && await bcrypt.compare(password, user.password_hash);
   if (!passwordMatches) {
     return res.status(401).json({ error: 'Usuario o contraseña incorrectos' });

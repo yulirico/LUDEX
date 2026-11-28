@@ -10,6 +10,8 @@ import Practice from './pages/Practice';
 import Challenge from './pages/Challenge';
 import Results from './pages/Results';
 import MyProgress from './pages/MyProgress';
+import DiscoveryZone from './pages/DiscoveryZone';
+import Biblioteca from './pages/Biblioteca'; 
 import TeacherDashboard from './pages/TeacherDashboard';
 import AdminPanel from './pages/AdminPanel';
 
@@ -23,6 +25,8 @@ export default function App() {
             <Route path="/" element={<ProtectedRoute roles={['student']}><RouteMap /></ProtectedRoute>} />
             <Route path="/diagnostico" element={<ProtectedRoute roles={['student']}><Diagnostic /></ProtectedRoute>} />
             <Route path="/progreso" element={<ProtectedRoute roles={['student']}><MyProgress /></ProtectedRoute>} />
+            <Route path="/descubrimiento" element={<ProtectedRoute roles={['student']}><DiscoveryZone /></ProtectedRoute>} />
+            <Route path="/biblioteca" element={<ProtectedRoute roles={['student']}><Biblioteca /></ProtectedRoute>} />
             <Route path="/nivel/:levelId/aprende" element={<ProtectedRoute roles={['student']}><Learn /></ProtectedRoute>} />
             <Route path="/nivel/:levelId/practica" element={<ProtectedRoute roles={['student']}><Practice /></ProtectedRoute>} />
             <Route path="/nivel/:levelId/reto" element={<ProtectedRoute roles={['student']}><Challenge /></ProtectedRoute>} />

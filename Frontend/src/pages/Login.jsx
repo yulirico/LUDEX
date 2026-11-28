@@ -11,9 +11,7 @@ export default function Login() {
   const navigate = useNavigate();
 
   async function onSubmit(e) {
-    e.preventDefault();
-    setError('');
-    setLoading(true);
+    e.preventDefault(); setError(''); setLoading(true);
     try {
       const user = await login(username.trim(), password);
       if (user.role === 'student') navigate('/');
@@ -21,36 +19,43 @@ export default function Login() {
       else navigate('/admin');
     } catch (err) {
       setError(err.message || 'No se pudo iniciar sesión');
-    } finally {
-      setLoading(false);
-    }
+    } finally { setLoading(false); }
   }
 
   return (
-    <div className="center-page">
-      <div className="login-card">
-        <div className="login-left">
-          <div className="logo-big">Ludex</div>
-          <p>Aprende jugando ajedrez y dominó. Piensa, calcula y avanza.</p>
+    <main className="login-scene">
+      <div className="login-spark spark-one">✦</div><div className="login-spark spark-two">✧</div>
+      <section className="login-adventure">
+        <div className="login-hero">
+          <div className="login-brand"><img src="/ludex-logo.svg" alt="" /><span>LUDEX</span></div>
+          <div className="login-hero-copy">
+            <span className="eyebrow">¡Una aventura te espera!</span>
+            <h1>Aprender es<br /><em>todo un juego.</em></h1>
+            <p>Explora mundos, resuelve desafíos y gana estrellas mientras aprendes.</p>
+          </div>
+          <img className="login-robot" src="/robo-ludex.svg" alt="Robo, tu compañero de aventuras" />
+          <div className="login-orbit orbit-a">★</div><div className="login-orbit orbit-b">✦</div>
+          <div className="login-bottom-note">PIENSA · JUEGA · DESCUBRE</div>
         </div>
-        <div className="login-right">
-          <h3>Ingresa a Ludex</h3>
+        <div className="login-form-panel">
+          <div className="form-heading"><span className="form-icon">🚀</span><div>
+            <span className="eyebrow">¡Qué bueno tenerte aquí!</span><h2>Entra a tu mundo</h2>
+            <p>Ingresa tus datos para continuar la aventura.</p>
+          </div></div>
           <form onSubmit={onSubmit}>
-            <label>Usuario</label>
-            <input value={username} onChange={e => setUsername(e.target.value)} autoFocus placeholder="ana.martinez" />
-            <label>Contraseña</label>
-            <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••" />
-            {error && <div className="error-box">{error}</div>}
-            <div className="btns">
-              <button className="btn primary" type="submit" disabled={loading}>{loading ? 'Entrando...' : 'Entrar'}</button>
-            </div>
+            <label htmlFor="username">Tu usuario</label>
+            <input id="username" value={username} onChange={e => setUsername(e.target.value)} autoFocus placeholder="Escribe tu usuario" autoComplete="username" required />
+            <label htmlFor="password">Tu contraseña</label>
+            <input id="password" type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Escribe tu contraseña" autoComplete="current-password" required />
+            {error && <div className="error-box" role="alert">{error}</div>}
+            <button className="btn primary login-submit" type="submit" disabled={loading}>
+              {loading ? 'Preparando tu aventura…' : '¡Vamos a jugar!'} <span aria-hidden="true">➜</span>
+            </button>
           </form>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 14 }}>
-            Usuarios de prueba (contraseña <b>ludex123</b>): ana.martinez, luis.torres (estudiantes)
-            y docente.6a (docente).
-          </p>
+          <div className="login-safe-note"><span>🛡️</span> Tu aventura está protegida.</div>
         </div>
-      </div>
-    </div>
+      </section>
+      <p className="login-footer">LUDEX · Aprende jugando, crece explorando.</p>
+    </main>
   );
 }

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title">
+<title id="title">Robo, mascota de LUDEX</title>
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dce9ff"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#243b73"/><stop offset="1" stop-color="#14264f"/></linearGradient>
+<filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#172b55" flood-opacity=".2"/></filter>
+</defs>
+<ellipse cx="160" cy="286" rx="93" ry="17" fill="#213b70" opacity=".12"/>
+<g filter="url(#shadow)">
+<path d="M160 34v22" stroke="#243b73" stroke-width="10" stroke-linecap="round"/><circle cx="160" cy="27" r="13" fill="#ffca45" stroke="#243b73" stroke-width="6"/>
+<rect x="65" y="66" width="190" height="158" rx="48" fill="url(#body)" stroke="#243b73" stroke-width="9"/>
+<rect x="82" y="86" width="156" height="112" rx="32" fill="url(#face)"/>
+<circle cx="127" cy="137" r="13" fill="#65f1d2"/><circle cx="193" cy="137" r="13" fill="#65f1d2"/>
+<path d="M137 165q23 19 46 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+<rect x="44" y="117" width="22" height="58" rx="11" fill="#ffca45" stroke="#243b73" stroke-width="7"/><rect x="254" y="117" width="22" height="58" rx="11" fill="#ffca45" stroke="#243b73" stroke-width="7"/>
+<path d="M112 222v31q0 13 13 13h24v-27h22v27h24q13 0 13-13v-31" fill="#20c9ae" stroke="#243b73" stroke-width="8" stroke-linejoin="round"/>
+<path d="M88 235l-17 21q-7 9 2 17l13 10q9 7 17-2l18-21M232 235l17 21q7 9-2 17l-13 10q-9 7-17-2l-18-21" fill="#dce9ff" stroke="#243b73" stroke-width="8" stroke-linecap="round"/>
+<rect x="128" y="208" width="64" height="23" rx="11" fill="#ffca45" stroke="#243b73" stroke-width="6"/>
+</g>
+<path d="M36 67l7 14 15 3-15 7-7 14-7-14-15-7 15-3z" fill="#ffca45"/><path d="M280 51l6 12 13 3-13 6-6 13-6-13-13-6 13-3z" fill="#ff786b"/>
+<circle cx="45" cy="211" r="7" fill="#20c9ae"/><circle cx="281" cy="219" r="6" fill="#936bff"/>
+</svg>

@@ -1,6 +1,7 @@
 const jwt = require('jsonwebtoken');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'cambia-esta-clave-en-produccion';
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) throw new Error('Falta configurar JWT_SECRET.');
 
 function requireAuth(req, res, next) {
   const header = req.headers.authorization || '';

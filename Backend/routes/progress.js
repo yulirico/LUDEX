@@ -2,6 +2,7 @@ const express = require('express');
 const db = require('../db');
 const { requireAuth, requireRole } = require('../middleware/auth');
 const asyncHandler = require('../middleware/asyncHandler');
+const { integerInRange } = require('../middleware/validate');
 
 const router = express.Router();
 router.use(requireAuth, requireRole('student'));
@@ -19,11 +20,16 @@ router.get('/diagnostic/questions', asyncHandler(async (req, res) => {
 
 router.post('/diagnostic/submit', asyncHandler(async (req, res) => {
   const { answers } = req.body || {};
-  if (!Array.isArray(answers)) return res.status(400).json({ error: 'Respuestas inválidas' });
+  if (!Array.isArray(answers) || answers.length === 0) return res.status(400).json({ error: 'Respuestas inválidas' });
   const questions = await db.prepare('SELECT id, correct_index FROM diagnostic_questions').all();
+  if (answers.length !== questions.length) return res.status(400).json({ error: 'Debes responder todas las preguntas' });
   const map = Object.fromEntries(questions.map(q => [q.id, q.correct_index]));
   let correct = 0;
-  answers.forEach(a => { if (map[a.id] === a.selected) correct++; });
+  answers.forEach(a => {
+    if (!Object.prototype.hasOwnProperty.call(map, a.id)) return;
+    const selected = integerInRange(a.selected, 0, 3);
+    if (selected !== null && map[a.id] === selected) correct++;
+  });
   const percent = Math.round((correct / questions.length) * 100);
   await db.prepare(`INSERT INTO diagnostic_results (user_id, score_percent) VALUES (?,?)
               ON CONFLICT(user_id) DO UPDATE SET score_percent=excluded.score_percent, taken_at=CURRENT_TIMESTAMP`)
@@ -71,21 +77,30 @@ router.get('/level/:id/challenges', asyncHandler(async (req, res) => {
 
 router.post('/challenges/:id/attempt', asyncHandler(async (req, res) => {
   const { selected } = req.body || {};
+  const selectedIndex = integerInRange(selected, 0, 3);
+  if (selectedIndex === null) return res.status(400).json({ error: 'Selecciona una respuesta válida' });
   const challenge = await db.prepare('SELECT * FROM challenges WHERE id = ?').get(req.params.id);
   if (!challenge) return res.status(404).json({ error: 'Reto no encontrado' });
   const prog = await db.prepare('SELECT * FROM student_progress WHERE user_id = ? AND level_id = ?').get(req.user.id, challenge.level_id);
   if (!prog || !prog.unlocked) return res.status(403).json({ error: 'Este nivel todavía está bloqueado' });
 
-  const correct = selected === challenge.correct_index;
-  await db.prepare('INSERT INTO challenge_attempts (user_id, challenge_id, correct) VALUES (?,?,?)')
-    .run(req.user.id, challenge.id, correct ? 1 : 0);
+  const correct = selectedIndex === challenge.correct_index;
+  await db.transaction(async tx => {
+    const previousCorrect = correct
+      ? await tx.prepare(
+          'SELECT 1 FROM challenge_attempts WHERE user_id = ? AND challenge_id = ? AND correct = 1 LIMIT 1'
+        ).get(req.user.id, challenge.id)
+      : null;
+    await tx.prepare('INSERT INTO challenge_attempts (user_id, challenge_id, correct) VALUES (?,?,?)')
+      .run(req.user.id, challenge.id, correct ? 1 : 0);
 
-  if (correct) {
-    await db.prepare(`INSERT INTO student_points (user_id, total_points) VALUES (?, ?)
-                ON CONFLICT(user_id) DO UPDATE
-                SET total_points = student_points.total_points + EXCLUDED.total_points`)
-      .run(req.user.id, challenge.points);
-  }
+    if (correct && !previousCorrect) {
+      await tx.prepare(`INSERT INTO student_points (user_id, total_points) VALUES (?, ?)
+                  ON CONFLICT(user_id) DO UPDATE
+                  SET total_points = student_points.total_points + EXCLUDED.total_points`)
+        .run(req.user.id, challenge.points);
+    }
+  });
 
   res.json({ correct, explanation: challenge.explanation, correct_index: challenge.correct_index });
 }));
@@ -102,37 +117,60 @@ router.post('/level/:id/advance-stage', asyncHandler(async (req, res) => {
   const currentIdx = STAGE_ORDER.indexOf(prog.stage);
   const nextStage = STAGE_ORDER[Math.min(currentIdx + 1, STAGE_ORDER.length - 1)];
   const nowCompleted = nextStage === 'done' ? 1 : prog.completed;
-
-  await db.prepare('UPDATE student_progress SET stage = ?, completed = ?, updated_at = CURRENT_TIMESTAMP WHERE user_id = ? AND level_id = ?')
-    .run(nextStage, nowCompleted, req.user.id, level.id);
-
   let unlockedNext = null;
   let newAchievements = [];
 
-  if (nextStage === 'done') {
-    const next = await db.prepare('SELECT * FROM levels WHERE game_id = ? AND order_index = ?')
-      .get(level.game_id, level.order_index + 1);
-    if (next) {
-      await db.prepare('UPDATE student_progress SET unlocked = 1 WHERE user_id = ? AND level_id = ?')
-        .run(req.user.id, next.id);
-      unlockedNext = next.id;
-    }
+  await db.transaction(async tx => {
+    await tx.prepare('UPDATE student_progress SET stage = ?, completed = ?, updated_at = CURRENT_TIMESTAMP WHERE user_id = ? AND level_id = ?')
+      .run(nextStage, nowCompleted, req.user.id, level.id);
 
-    const hasFirst = await db.prepare('SELECT 1 FROM student_achievements WHERE user_id = ? AND achievement_id = ?')
-      .get(req.user.id, 'first-level');
-    if (!hasFirst) {
-      await db.prepare('INSERT INTO student_achievements (user_id, achievement_id) VALUES (?, ?)').run(req.user.id, 'first-level');
-      newAchievements.push('first-level');
-    }
-    const specific = { 'chess-2': 'chess-knight', 'domino-1': 'domino-double' }[level.id];
-    if (specific) {
-      const has = await db.prepare('SELECT 1 FROM student_achievements WHERE user_id = ? AND achievement_id = ?').get(req.user.id, specific);
-      if (!has) {
-        await db.prepare('INSERT INTO student_achievements (user_id, achievement_id) VALUES (?, ?)').run(req.user.id, specific);
-        newAchievements.push(specific);
+    if (nextStage === 'done') {
+      const next = await tx.prepare('SELECT * FROM levels WHERE game_id = ? AND order_index = ?')
+        .get(level.game_id, level.order_index + 1);
+      if (next) {
+        await tx.prepare('UPDATE student_progress SET unlocked = 1 WHERE user_id = ? AND level_id = ?')
+          .run(req.user.id, next.id);
+        unlockedNext = next.id;
+      }
+
+      const hasFirst = await tx.prepare('SELECT 1 FROM student_achievements WHERE user_id = ? AND achievement_id = ?')
+        .get(req.user.id, 'first-level');
+      if (!hasFirst) {
+        await tx.prepare('INSERT INTO student_achievements (user_id, achievement_id) VALUES (?, ?)').run(req.user.id, 'first-level');
+        newAchievements.push('first-level');
+      }
+      const specific = {
+        'chess-2': 'chess-knight',
+        'domino-1': 'domino-double',
+        'chess-3': 'diagonal-master',
+        'chess-4': 'queen-strategy',
+        'chess-5': 'chess-checkmate',
+        'domino-2': 'domino-strategist',
+        'domino-4': 'domino-memory'
+      }[level.id];
+      if (specific) {
+        const has = await tx.prepare('SELECT 1 FROM student_achievements WHERE user_id = ? AND achievement_id = ?').get(req.user.id, specific);
+        if (!has) {
+          await tx.prepare('INSERT INTO student_achievements (user_id, achievement_id) VALUES (?, ?)').run(req.user.id, specific);
+          newAchievements.push(specific);
+        }
+      }
+      const completedCount = await tx.prepare(
+        'SELECT COUNT(*) c FROM student_progress WHERE user_id = ? AND completed = 1'
+      ).get(req.user.id);
+      if (Number(completedCount.c) >= 5) {
+        const hasScholar = await tx.prepare(
+          'SELECT 1 FROM student_achievements WHERE user_id = ? AND achievement_id = ?'
+        ).get(req.user.id, 'ludex-scholar');
+        if (!hasScholar) {
+          await tx.prepare(
+            'INSERT INTO student_achievements (user_id, achievement_id) VALUES (?, ?)'
+          ).run(req.user.id, 'ludex-scholar');
+          newAchievements.push('ludex-scholar');
+        }
       }
     }
-  }
+  });
 
   res.json({ stage: nextStage, completed: !!nowCompleted, unlocked_next_level: unlockedNext, new_achievements: newAchievements });
 }));

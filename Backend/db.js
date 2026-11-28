@@ -26,6 +26,44 @@ function prepareQuery(sql, params) {
 }
 
 const db = {
+  async transaction(work) {
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      const tx = {
+        prepare(sql) {
+          return {
+            async get(...params) {
+              const prepared = prepareQuery(sql, params);
+              const result = await client.query(prepared.query, prepared.values);
+              return result.rows[0];
+            },
+            async all(...params) {
+              const prepared = prepareQuery(sql, params);
+              const result = await client.query(prepared.query, prepared.values);
+              return result.rows;
+            },
+            async run(...params) {
+              const prepared = prepareQuery(sql, params);
+              const result = await client.query(prepared.query, prepared.values);
+              return {
+                changes: result.rowCount,
+                lastInsertRowid: result.rows[0] ? result.rows[0].id : undefined
+              };
+            }
+          };
+        }
+      };
+      const result = await work(tx);
+      await client.query('COMMIT');
+      return result;
+    } catch (error) {
+      await client.query('ROLLBACK');
+      throw error;
+    } finally {
+      client.release();
+    }
+  },
   prepare(sql) {
     return {
       async get(...params) {
@@ -135,6 +173,23 @@ const db = {
       CREATE TABLE IF NOT EXISTS student_points (
         user_id INTEGER PRIMARY KEY REFERENCES users(id),
         total_points INTEGER NOT NULL DEFAULT 0
+      );
+
+      CREATE TABLE IF NOT EXISTS discovery_attempts (
+       id SERIAL PRIMARY KEY,
+       user_id INTEGER NOT NULL REFERENCES users(id),
+       activity_id TEXT NOT NULL,
+       correct INTEGER NOT NULL,
+         points_earned INTEGER NOT NULL DEFAULT 0,
+           attempted_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+      );
+      
+      CREATE TABLE IF NOT EXISTS library_progress (
+       id SERIAL PRIMARY KEY,
+         user_id INTEGER NOT NULL REFERENCES users(id),
+         lesson_id TEXT NOT NULL,
+         completed_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+         UNIQUE(user_id, lesson_id)
       );
     `);
   },

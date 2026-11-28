@@ -34,6 +34,23 @@ export default function Learn() {
           <span className="tag teal">Conexión matemática</span>
           <p style={{ marginTop: 8, marginBottom: 0 }}>{level.math_connection}</p>
         </div>
+        <div className="learning-methods">
+          <div className="card">
+            <span className="tag">1 · Observa</span>
+            <h3>Busca patrones</h3>
+            <p>Identifica qué cambia y qué permanece igual en el tablero o en la mesa.</p>
+          </div>
+          <div className="card">
+            <span className="tag">2 · Piensa</span>
+            <h3>Explica tu decisión</h3>
+            <p>Dile a alguien cuál será tu jugada y por qué crees que es adecuada.</p>
+          </div>
+          <div className="card">
+            <span className="tag">3 · Practica</span>
+            <h3>Comprueba</h3>
+            <p>Revisa el resultado, corrige el error y repite el proceso con una nueva situación.</p>
+          </div>
+        </div>
         <div className="btns">
           <Link className="btn ghost" to="/">Volver al mapa</Link>
           <button className="btn primary" onClick={goPractice}>Ir a practicar</button>
