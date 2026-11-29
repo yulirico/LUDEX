@@ -1,0 +1,124 @@
+erDiagram
+    USERS {
+        integer id PK
+        text username UK
+        text password_hash
+        text full_name
+        text role
+        text group_name
+        timestamptz created_at
+    }
+
+    GAMES {
+        text id PK
+        text name
+    }
+
+    LEVELS {
+        text id PK
+        text game_id FK
+        integer order_index
+        text title
+        text lesson_title
+        text lesson_body
+        text math_connection
+    }
+
+    CHALLENGES {
+        text id PK
+        text level_id FK
+        integer order_index
+        text topic
+        text prompt
+        text options
+        integer correct_index
+        text explanation
+        text hint
+        integer points
+        text difficulty
+    }
+
+    DIAGNOSTIC_QUESTIONS {
+        text id PK
+        integer order_index
+        text topic
+        text prompt
+        text options
+        integer correct_index
+        text difficulty
+    }
+
+    DIAGNOSTIC_RESULTS {
+        integer id PK
+        integer user_id FK
+        integer score_percent
+        timestamptz taken_at
+    }
+
+    STUDENT_PROGRESS {
+        integer id PK
+        integer user_id FK
+        text game_id FK
+        text level_id FK
+        text stage
+        integer unlocked
+        integer completed
+        integer best_score
+        timestamptz updated_at
+    }
+
+    CHALLENGE_ATTEMPTS {
+        integer id PK
+        integer user_id FK
+        text challenge_id FK
+        integer correct
+        timestamptz attempted_at
+    }
+
+    ACHIEVEMENTS {
+        text id PK
+        text name
+        text icon
+        text description
+    }
+
+    STUDENT_ACHIEVEMENTS {
+        integer user_id PK_FK
+        text achievement_id PK_FK
+        timestamptz earned_at
+    }
+
+    STUDENT_POINTS {
+        integer user_id PK_FK
+        integer total_points
+    }
+
+    DISCOVERY_ATTEMPTS {
+        integer id PK
+        integer user_id FK
+        text activity_id
+        integer correct
+        integer points_earned
+        timestamptz attempted_at
+    }
+
+    LIBRARY_PROGRESS {
+        integer id PK
+        integer user_id FK
+        text lesson_id
+        timestamptz completed_at
+    }
+
+    USERS ||--o{ STUDENT_PROGRESS : tiene
+    GAMES ||--o{ LEVELS : contiene
+    GAMES ||--o{ STUDENT_PROGRESS : registra
+    LEVELS ||--o{ STUDENT_PROGRESS : contiene
+    LEVELS ||--o{ CHALLENGES : contiene
+    USERS ||--o{ CHALLENGE_ATTEMPTS : realiza
+    CHALLENGES ||--o{ CHALLENGE_ATTEMPTS : recibe
+    USERS ||--o| DIAGNOSTIC_RESULTS : obtiene
+    USERS ||--o{ STUDENT_ACHIEVEMENTS : obtiene
+    ACHIEVEMENTS ||--o{ STUDENT_ACHIEVEMENTS : pertenece
+    USERS ||--o| STUDENT_POINTS : acumula
+    USERS ||--o{ DISCOVERY_ATTEMPTS : realiza
+    USERS ||--o{ LIBRARY_PROGRESS : completa
