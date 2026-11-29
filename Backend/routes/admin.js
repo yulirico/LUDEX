@@ -53,8 +53,18 @@ router.put('/users/:id', asyncHandler(async (req, res) => {
   const user = await db.prepare('SELECT * FROM users WHERE id = ?').get(req.params.id);
   if (!user) return res.status(404).json({ error: 'Usuario no encontrado' });
 
-  await db.prepare('UPDATE users SET full_name = COALESCE(?, full_name), role = COALESCE(?, role), group_name = COALESCE(?, group_name) WHERE id = ?')
-    .run(full_name, role, group_name, req.params.id);
+await db.prepare(`
+  UPDATE users SET
+    full_name = COALESCE(?, full_name),
+    role = COALESCE(?, role),
+    group_name = ?
+  WHERE id = ?
+`).run(
+  full_name,
+  role,
+  group_name === undefined ? user.group_name : (group_name || null),
+  req.params.id
+);
 
   if (password) {
     const hash = await bcrypt.hash(password, 10);

@@ -42,9 +42,30 @@ export default function Diagnostic() {
         <div className="bar" style={{ flex: 1 }}><i style={{ width: `${progressPct}%` }} /></div>
         <small style={{ color: 'var(--muted)' }}>Pregunta {index + 1} de {questions.length}</small>
       </div>
-      <div className="card" style={{ textAlign: 'center' }}>
-        <span className="tag">{q.topic}</span>
-        <h3 style={{ marginTop: 10 }}>{q.prompt}</h3>
+<div className="card" style={{ textAlign: 'center' }}>
+  <span className="tag">{q.topic}</span>
+
+  <div style={{
+    marginTop: 12,
+    marginBottom: 10,
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: q.difficulty === 'advanced'
+      ? '#dc2626'
+      : q.difficulty === 'intermediate'
+        ? '#d97706'
+        : '#16a34a'
+  }}>
+    Dificultad: {
+      q.difficulty === 'advanced'
+        ? 'Avanzada'
+        : q.difficulty === 'intermediate'
+          ? 'Intermedia'
+          : 'Básica'
+    }
+  </div>
+
+  <h3 style={{ marginTop: 10 }}>{q.prompt}</h3>
         <div className="opts">
           {q.options.map((opt, i) => (
             <button key={i} className={'opt' + (answers[q.id] === i ? ' selected' : '')} onClick={() => select(i)}>

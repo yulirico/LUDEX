@@ -20,12 +20,22 @@ const STAGE_PCT = {
 
 const GAME_ICON = {
   chess: '♞',
-  domino: '▦'
+  domino: '▦',
+  math: '➗',
+  logic: '🧩',
+  statistics: '📊',
+  science: '🔬',
+  culture: '🌎'
 };
 
 const GAME_COLOR = {
   chess: 'chess-world',
-  domino: 'domino-world'
+  domino: 'domino-world',
+  math: 'math-world',
+  logic: 'logic-world',
+  statistics: 'statistics-world',
+  science: 'science-world',
+  culture: 'culture-world'
 };
 
 export default function RouteMap() {

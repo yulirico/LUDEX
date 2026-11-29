@@ -71,9 +71,30 @@ export default function Challenge() {
         <div className="bar" style={{ marginBottom: 18 }}>
           <i style={{ width: `${Math.round((index / challenges.length) * 100)}%` }} />
         </div>
-        <div className="card">
-          <span className="tag">{challenge.topic}</span>
-          <h3 style={{ marginTop: 10 }}>{challenge.prompt}</h3>
+<div className="card">
+  <span className="tag">{challenge.topic}</span>
+
+  <div style={{
+    marginTop: 12,
+    marginBottom: 10,
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: challenge.difficulty === 'advanced'
+      ? '#dc2626'
+      : challenge.difficulty === 'intermediate'
+        ? '#d97706'
+        : '#16a34a'
+  }}>
+    Dificultad: {
+      challenge.difficulty === 'advanced'
+        ? 'Avanzada'
+        : challenge.difficulty === 'intermediate'
+          ? 'Intermedia'
+          : 'Básica'
+    }
+  </div>
+
+  <h3 style={{ marginTop: 10 }}>{challenge.prompt}</h3>
           <div className="opts">
             {challenge.options.map((option, optionIndex) => (
               <button

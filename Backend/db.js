@@ -191,6 +191,16 @@ const db = {
          completed_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
          UNIQUE(user_id, lesson_id)
       );
+
+      -- Dificultad progresiva para los retos
+ALTER TABLE challenges
+ADD COLUMN IF NOT EXISTS difficulty TEXT NOT NULL DEFAULT 'basic'
+CHECK (difficulty IN ('basic', 'intermediate', 'advanced'));
+
+-- Dificultad progresiva para el diagnóstico
+ALTER TABLE diagnostic_questions
+ADD COLUMN IF NOT EXISTS difficulty TEXT NOT NULL DEFAULT 'basic'
+CHECK (difficulty IN ('basic', 'intermediate', 'advanced'));
     `);
   },
   async close() {

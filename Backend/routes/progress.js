@@ -14,8 +14,24 @@ router.get('/diagnostic/status', asyncHandler(async (req, res) => {
 }));
 
 router.get('/diagnostic/questions', asyncHandler(async (req, res) => {
-  const rows = await db.prepare('SELECT id, order_index, topic, prompt, options FROM diagnostic_questions ORDER BY order_index').all();
-  res.json({ questions: rows.map(r => ({ ...r, options: JSON.parse(r.options) })) });
+  const rows = await db.prepare(`
+    SELECT
+      id,
+      order_index,
+      topic,
+      prompt,
+      options,
+      difficulty
+    FROM diagnostic_questions
+    ORDER BY order_index
+  `).all();
+
+  res.json({
+    questions: rows.map(r => ({
+      ...r,
+      options: JSON.parse(r.options)
+    }))
+  });
 }));
 
 router.post('/diagnostic/submit', asyncHandler(async (req, res) => {
@@ -59,12 +75,36 @@ router.get('/route', asyncHandler(async (req, res) => {
 }));
 
 // ---- Etapa Aprende ----
-router.get('/level/:id', asyncHandler(async (req, res) => {
-  const level = await db.prepare('SELECT * FROM levels WHERE id = ?').get(req.params.id);
-  if (!level) return res.status(404).json({ error: 'Nivel no encontrado' });
-  const prog = await db.prepare('SELECT * FROM student_progress WHERE user_id = ? AND level_id = ?').get(req.user.id, level.id);
-  if (!prog || !prog.unlocked) return res.status(403).json({ error: 'Este nivel todavía está bloqueado' });
-  res.json({ level, progress: prog });
+router.get('/level/:id/challenges', asyncHandler(async (req, res) => {
+  const prog = await db.prepare(
+    'SELECT * FROM student_progress WHERE user_id = ? AND level_id = ?'
+  ).get(req.user.id, req.params.id);
+
+  if (!prog || !prog.unlocked) {
+    return res.status(403).json({ error: 'Este nivel todavía está bloqueado' });
+  }
+
+  const rows = await db.prepare(`
+    SELECT
+      id,
+      order_index,
+      topic,
+      prompt,
+      options,
+      hint,
+      points,
+      difficulty
+    FROM challenges
+    WHERE level_id = ?
+    ORDER BY order_index
+  `).all(req.params.id);
+
+  res.json({
+    challenges: rows.map(r => ({
+      ...r,
+      options: JSON.parse(r.options)
+    }))
+  });
 }));
 
 // ---- Retos (etapa Reta tu conocimiento) ----
