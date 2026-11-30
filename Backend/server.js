@@ -12,14 +12,35 @@ const ludiRoutes = require('./routes/ludi');
 const discoveryRoutes = require('./routes/discovery');
 const libraryRoutes = require('./routes/library');
 const db = require('./db');
+const { isSameOriginRequest } = require('./middleware/cors');
 
 const app = express();
-const allowedOrigin = process.env.FRONTEND_ORIGIN;
-app.use(cors(allowedOrigin ? {
-  origin: allowedOrigin.split(',').map(origin => origin.trim()),
+const allowedOrigins = (process.env.FRONTEND_ORIGIN
+  ? process.env.FRONTEND_ORIGIN.split(',').map(origin => origin.trim()).filter(Boolean)
+  : ['http://localhost:5173', 'http://127.0.0.1:5173']);
+const corsMiddleware = cors({
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+      return;
+    }
+    const error = new Error('Origen no permitido por CORS');
+    error.status = 403;
+    callback(error);
+  },
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   allowedHeaders: ['Content-Type', 'Authorization']
-} : undefined));
+});
+app.use((req, res, next) => {
+  if (isSameOriginRequest(
+    req.get('Origin'),
+    req.get('Host'),
+    req.get('X-Forwarded-Host')
+  )) {
+    return next();
+  }
+  corsMiddleware(req, res, next);
+});
 app.use(express.json({ limit: '100kb' }));
 
 const authAttempts = new Map();
@@ -117,7 +138,12 @@ if (fs.existsSync(distPath)) {
 
 app.use((err, req, res, next) => {
   console.error(err);
-  res.status(500).json({ error: 'Error interno del servidor' });
+  const status = Number.isInteger(err.status) && err.status >= 400 && err.status < 600
+    ? err.status
+    : 500;
+  res.status(status).json({
+    error: status === 500 ? 'Error interno del servidor' : err.message
+  });
 });
 
 

@@ -1,25 +1,46 @@
 require('dotenv').config();
 const bcrypt = require('bcryptjs');
 const db = require('./db');
+const educationalContent = require('./data/educational-content.json');
 
-async function upsertUser(username, fullName, role, group, password = 'ludex123') {
-  const exists = await db.prepare('SELECT id FROM users WHERE username = ?').get(username);
-  if (exists) return exists.id;
+async function upsertUser(username, fullName, role, group, password) {
   const hash = bcrypt.hashSync(password, 10);
-  const info = await db.prepare(
-    'INSERT INTO users (username, password_hash, full_name, role, group_name) VALUES (?,?,?,?,?) RETURNING id'
-  ).run(username, hash, fullName, role, group || null);
+  const info = await db.prepare(`
+    INSERT INTO users (username, password_hash, full_name, role, group_name)
+    VALUES (?,?,?,?,?)
+    ON CONFLICT (username) DO UPDATE SET
+      password_hash = EXCLUDED.password_hash,
+      full_name = EXCLUDED.full_name,
+      role = EXCLUDED.role,
+      group_name = EXCLUDED.group_name
+    RETURNING id
+  `).run(username, hash, fullName, role, group || null);
   return info.lastInsertRowid;
 }
 
 async function main() {
-await db.initialize();
+  const isProduction = process.env.NODE_ENV === 'production';
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  const demoPassword = process.env.DEMO_PASSWORD;
 
-// --- usuarios de ejemplo (contraseña para todos: ludex123) ---
-await upsertUser('admin', 'Administrador Ludex', 'admin', null, process.env.ADMIN_PASSWORD || 'ludex123');
-await upsertUser('docente.6a', 'Maria Castillo', 'teacher', '6-A');
-await upsertUser('ana.martinez', 'Ana Martínez', 'student', '6-A');
-await upsertUser('luis.torres', 'Luis Torres', 'student', '6-A');
+  if (typeof adminPassword !== 'string' || adminPassword.length < 12) {
+    throw new Error('Configura ADMIN_PASSWORD con al menos 12 caracteres antes de ejecutar el seed.');
+  }
+  if (!isProduction && (typeof demoPassword !== 'string' || demoPassword.length < 8)) {
+    throw new Error('En desarrollo, configura DEMO_PASSWORD con al menos 8 caracteres para las cuentas de prueba.');
+  }
+
+  await db.initialize();
+
+  // La cuenta administrativa siempre usa una contraseña definida por el entorno.
+  await upsertUser('admin', 'Administrador Ludex', 'admin', null, adminPassword);
+
+  // Las cuentas de demostración solo se crean fuera de producción.
+  if (!isProduction) {
+    await upsertUser('docente.6a', 'Maria Castillo', 'teacher', '6-A', demoPassword);
+    await upsertUser('ana.martinez', 'Ana Martínez', 'student', '6-A', demoPassword);
+    await upsertUser('luis.torres', 'Luis Torres', 'student', '6-A', demoPassword);
+  }
 
 // --- módulos educativos ---
 const games = [
@@ -1205,17 +1226,7 @@ const insChallenge = db.prepare(`
     difficulty
   )
   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  ON CONFLICT (id) DO UPDATE SET
-    level_id = EXCLUDED.level_id,
-    order_index = EXCLUDED.order_index,
-    topic = EXCLUDED.topic,
-    prompt = EXCLUDED.prompt,
-    options = EXCLUDED.options,
-    correct_index = EXCLUDED.correct_index,
-    explanation = EXCLUDED.explanation,
-    hint = EXCLUDED.hint,
-    points = EXCLUDED.points,
-    difficulty = EXCLUDED.difficulty
+  ON CONFLICT (id) DO NOTHING
 `);
 
 await Promise.all(challenges.map(c => insChallenge.run(
@@ -1406,13 +1417,7 @@ const insDiag = db.prepare(`
     difficulty
   )
   VALUES (?, ?, ?, ?, ?, ?, ?)
-  ON CONFLICT (id) DO UPDATE SET
-    order_index = EXCLUDED.order_index,
-    topic = EXCLUDED.topic,
-    prompt = EXCLUDED.prompt,
-    options = EXCLUDED.options,
-    correct_index = EXCLUDED.correct_index,
-    difficulty = EXCLUDED.difficulty
+  ON CONFLICT (id) DO NOTHING
 `);
 
 await Promise.all(diag.map(d => insDiag.run(
@@ -1424,6 +1429,68 @@ await Promise.all(diag.map(d => insDiag.run(
   d.correct_index,
   d.difficulty
 )));
+
+const insertPractice = db.prepare(`
+  INSERT INTO practice_questions
+    (id, level_id, order_index, prompt, options, correct_index, explanation)
+  VALUES (?, ?, ?, ?, ?, ?, ?)
+  ON CONFLICT (id) DO NOTHING
+`);
+await Promise.all(educationalContent.practiceQuestions.map(question =>
+  insertPractice.run(
+    question.id,
+    question.level_id,
+    question.order_index,
+    question.prompt,
+    JSON.stringify(question.options),
+    question.correct_index,
+    question.explanation
+  )
+));
+
+const insertDiscovery = db.prepare(`
+  INSERT INTO discovery_activities
+    (id, category, title, prompt, options, correct_index, explanation, points)
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+  ON CONFLICT (id) DO NOTHING
+`);
+await Promise.all(educationalContent.discoveryActivities.map(activity =>
+  insertDiscovery.run(
+    activity.id,
+    activity.category,
+    activity.title,
+    activity.prompt,
+    JSON.stringify(activity.options),
+    activity.correct_index,
+    activity.explanation,
+    activity.points
+  )
+));
+
+const insertLibraryLesson = db.prepare(`
+  INSERT INTO library_lessons
+    (id, category, icon, title, description, level, time, color, content,
+     question, answers, correct_answer, explanation)
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  ON CONFLICT (id) DO NOTHING
+`);
+await Promise.all(educationalContent.libraryLessons.map(lesson =>
+  insertLibraryLesson.run(
+    String(lesson.id),
+    lesson.category,
+    lesson.icon,
+    lesson.title,
+    lesson.description,
+    lesson.level,
+    lesson.time,
+    lesson.color,
+    JSON.stringify(lesson.content),
+    lesson.question,
+    JSON.stringify(lesson.answers),
+    lesson.correct,
+    lesson.explanation
+  )
+));
 
 // --- logros ---
 const achievements = [

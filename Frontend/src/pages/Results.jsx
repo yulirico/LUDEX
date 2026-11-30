@@ -2,22 +2,28 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { api } from '../api';
 
+const GAME_LABELS = { chess: 'Ajedrez', domino: 'Dominó', math: 'Matemáticas', logic: 'Lógica y razonamiento', statistics: 'Estadística y probabilidad', science: 'Ciencias', culture: 'Cultura general' };
+
 export default function Results() {
   const { levelId } = useParams();
   const [data, setData] = useState(null);
+  const [error, setError] = useState('');
   const navigate = useNavigate();
 
   useEffect(() => {
-    api.levelResults(levelId).then(setData);
+    setData(null);
+    setError('');
+    api.levelResults(levelId).then(setData).catch(err => setError(err.message || 'No fue posible cargar los resultados.'));
   }, [levelId]);
 
+  if (error) return <div className="page"><div className="error-box">{error}</div></div>;
   if (!data) return <div className="loading">Calculando resultados…</div>;
 
   const pct = data.score_percent;
 
   return (
     <>
-      <div className="crumb">{data.level.game_id === 'chess' ? 'Ajedrez' : 'Dominó'} › {data.level.title} › <b>Evalúa y progresa</b></div>
+      <div className="crumb">{GAME_LABELS[data.level.game_id] || 'Aprendizaje'} › {data.level.title} › <b>Evalúa y progresa</b></div>
       <div className="page">
         <div className="card" style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
           <div className="ring" style={{ background: `conic-gradient(var(--teal) 0 ${pct}%, #DDE3F5 ${pct}% 100%)` }}>

@@ -41,6 +41,9 @@ export const api = {
     }),
 
   // Biblioteca de aprendizaje
+  libraryLessons: () =>
+    request('/library/lessons'),
+
   libraryProgress: () =>
     request('/library/progress'),
 
@@ -65,6 +68,9 @@ export const api = {
     }),
   level: (id) => request(`/progress/level/${id}`),
   levelChallenges: (id) => request(`/progress/level/${id}/challenges`),
+  practiceQuestions: (id) => request(`/progress/level/${id}/practice-questions`),
+  recordPracticeResult: (id, result) =>
+    request(`/progress/level/${id}/practice-results`, { method: 'POST', body: result }),
   attemptChallenge: (id, selected) => request(`/progress/challenges/${id}/attempt`, { method: 'POST', body: { selected } }),
   advanceStage: (id) => request(`/progress/level/${id}/advance-stage`, { method: 'POST' }),
   levelResults: (id) => request(`/progress/level/${id}/results`),
@@ -77,6 +83,9 @@ export const api = {
   adminUpdateUser: (id, payload) => request(`/admin/users/${id}`, { method: 'PUT', body: payload }),
   adminDeleteUser: (id) => request(`/admin/users/${id}`, { method: 'DELETE' }),
   adminContent: () => request('/admin/content'),
+  adminCreateContent: (type, payload) => request(`/admin/content/${type}`, { method: 'POST', body: payload }),
+  adminUpdateContent: (type, id, payload) => request(`/admin/content/${type}/${id}`, { method: 'PUT', body: payload }),
+  adminDeleteContent: (type, id) => request(`/admin/content/${type}/${id}`, { method: 'DELETE' }),
   adminUpdateChallenge: (id, payload) => request(`/admin/content/challenges/${id}`, { method: 'PUT', body: payload })
 };
 

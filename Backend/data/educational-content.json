@@ -1,0 +1,1246 @@
+{
+  "practiceQuestions": [
+    {
+      "id": "practice-math-1-1",
+      "level_id": "math-1",
+      "order_index": 1,
+      "prompt": "Una biblioteca tiene 24 libros de cuentos y recibe 18 más. ¿Cuántos libros tiene ahora?",
+      "options": [
+        "32",
+        "42",
+        "44",
+        "48"
+      ],
+      "correct_index": 1,
+      "explanation": "24 + 18 = 42. Sumamos los libros que llegaron a los que ya había."
+    },
+    {
+      "id": "practice-math-1-2",
+      "level_id": "math-1",
+      "order_index": 2,
+      "prompt": "¿Cuál es el valor del dígito 6 en el número 3.672?",
+      "options": [
+        "6 unidades",
+        "6 decenas",
+        "6 centenas",
+        "6 millares"
+      ],
+      "correct_index": 2,
+      "explanation": "El 6 está en la posición de las centenas, por eso representa 600."
+    },
+    {
+      "id": "practice-math-1-3",
+      "level_id": "math-1",
+      "order_index": 3,
+      "prompt": "Se reparten 36 lápices en partes iguales entre 4 estudiantes. ¿Cuántos recibe cada uno?",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "12"
+      ],
+      "correct_index": 1,
+      "explanation": "36 ÷ 4 = 9 lápices para cada estudiante."
+    },
+    {
+      "id": "practice-math-2-1",
+      "level_id": "math-2",
+      "order_index": 1,
+      "prompt": "¿Qué fracción representa 3 partes de una pizza dividida en 8 partes iguales?",
+      "options": [
+        "3/8",
+        "8/3",
+        "3/5",
+        "5/8"
+      ],
+      "correct_index": 0,
+      "explanation": "La fracción es 3/8: tres partes tomadas de ocho partes iguales."
+    },
+    {
+      "id": "practice-math-2-2",
+      "level_id": "math-2",
+      "order_index": 2,
+      "prompt": "Una camiseta cuesta $40.000 y tiene un descuento del 10 %. ¿Cuánto se descuenta?",
+      "options": [
+        "$400",
+        "$4.000",
+        "$10.000",
+        "$36.000"
+      ],
+      "correct_index": 1,
+      "explanation": "El 10 % de 40.000 es 4.000."
+    },
+    {
+      "id": "practice-math-2-3",
+      "level_id": "math-2",
+      "order_index": 3,
+      "prompt": "¿Qué cantidad es mayor?",
+      "options": [
+        "1/2",
+        "1/4",
+        "Son iguales",
+        "No se pueden comparar"
+      ],
+      "correct_index": 0,
+      "explanation": "Un medio equivale a 0,5 y un cuarto a 0,25; por eso 1/2 es mayor."
+    },
+    {
+      "id": "practice-math-3-1",
+      "level_id": "math-3",
+      "order_index": 1,
+      "prompt": "Una excursión lleva 4 buses con 28 estudiantes cada uno. Si faltan 7 estudiantes, ¿cuántos asisten?",
+      "options": [
+        "105",
+        "112",
+        "119",
+        "98"
+      ],
+      "correct_index": 0,
+      "explanation": "Primero 4 × 28 = 112. Luego 112 − 7 = 105."
+    },
+    {
+      "id": "practice-math-3-2",
+      "level_id": "math-3",
+      "order_index": 2,
+      "prompt": "Un tanque contiene 120 litros. Se usan 35 litros y luego se agregan 20. ¿Cuántos litros quedan?",
+      "options": [
+        "65",
+        "95",
+        "105",
+        "115"
+      ],
+      "correct_index": 2,
+      "explanation": "120 − 35 + 20 = 105 litros."
+    },
+    {
+      "id": "practice-math-3-3",
+      "level_id": "math-3",
+      "order_index": 3,
+      "prompt": "Un cuaderno vale $6.500. ¿Cuánto cuestan 3 cuadernos y un lápiz de $2.000?",
+      "options": [
+        "$19.500",
+        "$20.500",
+        "$21.500",
+        "$22.000"
+      ],
+      "correct_index": 2,
+      "explanation": "3 × 6.500 = 19.500; al sumar 2.000 obtenemos 21.500."
+    },
+    {
+      "id": "practice-logic-1-1",
+      "level_id": "logic-1",
+      "order_index": 1,
+      "prompt": "¿Qué número continúa la secuencia 2, 4, 6, 8, …?",
+      "options": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "correct_index": 1,
+      "explanation": "La secuencia aumenta de 2 en 2. Después de 8 viene 10."
+    },
+    {
+      "id": "practice-logic-1-2",
+      "level_id": "logic-1",
+      "order_index": 2,
+      "prompt": "Completa el patrón: círculo, cuadrado, círculo, cuadrado, …",
+      "options": [
+        "Triángulo",
+        "Círculo",
+        "Estrella",
+        "Rectángulo"
+      ],
+      "correct_index": 1,
+      "explanation": "Las figuras alternan entre círculo y cuadrado; sigue círculo."
+    },
+    {
+      "id": "practice-logic-1-3",
+      "level_id": "logic-1",
+      "order_index": 3,
+      "prompt": "Si todos los gatos son mamíferos y Luna es una gata, ¿qué podemos concluir?",
+      "options": [
+        "Luna es un ave",
+        "Luna es un mamífero",
+        "Todos los mamíferos son gatos",
+        "No se puede concluir nada"
+      ],
+      "correct_index": 1,
+      "explanation": "Si Luna es gata y todos los gatos son mamíferos, Luna también es mamífera."
+    },
+    {
+      "id": "practice-logic-2-1",
+      "level_id": "logic-2",
+      "order_index": 1,
+      "prompt": "Ana llegó antes que Luis. Luis llegó antes que Marta. ¿Quién llegó primero?",
+      "options": [
+        "Marta",
+        "Luis",
+        "Ana",
+        "No se sabe"
+      ],
+      "correct_index": 2,
+      "explanation": "El orden es Ana, Luis y Marta. Ana llegó primero."
+    },
+    {
+      "id": "practice-logic-2-2",
+      "level_id": "logic-2",
+      "order_index": 2,
+      "prompt": "En una caja hay una ficha roja o azul. No es roja. ¿De qué color es?",
+      "options": [
+        "Verde",
+        "Azul",
+        "Amarilla",
+        "No se puede saber"
+      ],
+      "correct_index": 1,
+      "explanation": "Como solo hay fichas rojas o azules y no es roja, debe ser azul."
+    },
+    {
+      "id": "practice-logic-2-3",
+      "level_id": "logic-2",
+      "order_index": 3,
+      "prompt": "Pedro tiene más puntos que Sara y Sara tiene más que Tomás. ¿Quién tiene menos puntos?",
+      "options": [
+        "Pedro",
+        "Sara",
+        "Tomás",
+        "Todos igual"
+      ],
+      "correct_index": 2,
+      "explanation": "El orden de mayor a menor es Pedro, Sara y Tomás."
+    },
+    {
+      "id": "practice-logic-3-1",
+      "level_id": "logic-3",
+      "order_index": 1,
+      "prompt": "Tres cajas están etiquetadas “manzanas”, “peras” y “mixtas”. Todas las etiquetas están equivocadas. ¿Qué caja conviene revisar primero para identificar todas?",
+      "options": [
+        "La etiquetada “mixtas”",
+        "La etiquetada “manzanas”",
+        "La etiquetada “peras”",
+        "Cualquiera da la misma información"
+      ],
+      "correct_index": 0,
+      "explanation": "Al estar todas mal, la caja “mixtas” no puede ser mixta. Una fruta extraída permite deducir las demás."
+    },
+    {
+      "id": "practice-logic-3-2",
+      "level_id": "logic-3",
+      "order_index": 2,
+      "prompt": "Si la afirmación “Si estudio, apruebo” es verdadera y no aprobé, ¿qué se deduce?",
+      "options": [
+        "Estudié",
+        "No estudié",
+        "Aprobé otra materia",
+        "No se puede deducir"
+      ],
+      "correct_index": 1,
+      "explanation": "Por contraposición: si no aprobé, entonces no se cumplió la condición de estudiar."
+    },
+    {
+      "id": "practice-logic-3-3",
+      "level_id": "logic-3",
+      "order_index": 3,
+      "prompt": "Un código tiene dos cifras distintas. La primera es par y la segunda es impar. ¿Cuál cumple la regla?",
+      "options": [
+        "35",
+        "23",
+        "68",
+        "77"
+      ],
+      "correct_index": 1,
+      "explanation": "En 23, la primera cifra (2) es par y la segunda (3) es impar."
+    },
+    {
+      "id": "practice-statistics-1-1",
+      "level_id": "statistics-1",
+      "order_index": 1,
+      "prompt": "En una encuesta, 5 estudiantes prefieren fútbol, 3 baloncesto y 2 voleibol. ¿Cuál fue la opción más frecuente?",
+      "options": [
+        "Baloncesto",
+        "Voleibol",
+        "Fútbol",
+        "Todas igual"
+      ],
+      "correct_index": 2,
+      "explanation": "Fútbol tiene la frecuencia más alta: 5 estudiantes."
+    },
+    {
+      "id": "practice-statistics-1-2",
+      "level_id": "statistics-1",
+      "order_index": 2,
+      "prompt": "¿Cuántos datos hay en la lista 4, 7, 7, 9, 10?",
+      "options": [
+        "4",
+        "5",
+        "7",
+        "37"
+      ],
+      "correct_index": 1,
+      "explanation": "La lista contiene cinco valores; cada valor cuenta como un dato."
+    },
+    {
+      "id": "practice-statistics-1-3",
+      "level_id": "statistics-1",
+      "order_index": 3,
+      "prompt": "Una gráfica de barras sirve principalmente para…",
+      "options": [
+        "Comparar cantidades por categorías",
+        "Medir la temperatura del cuerpo",
+        "Dibujar mapas",
+        "Resolver divisiones automáticamente"
+      ],
+      "correct_index": 0,
+      "explanation": "Las barras permiten comparar visualmente las cantidades de distintas categorías."
+    },
+    {
+      "id": "practice-statistics-2-1",
+      "level_id": "statistics-2",
+      "order_index": 1,
+      "prompt": "¿Cuál es el promedio de 4, 6 y 8?",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "correct_index": 1,
+      "explanation": "(4 + 6 + 8) ÷ 3 = 18 ÷ 3 = 6."
+    },
+    {
+      "id": "practice-statistics-2-2",
+      "level_id": "statistics-2",
+      "order_index": 2,
+      "prompt": "¿Cuál es la mediana de 2, 5, 7, 9 y 12?",
+      "options": [
+        "5",
+        "7",
+        "9",
+        "12"
+      ],
+      "correct_index": 1,
+      "explanation": "Los datos están ordenados y el valor central es 7."
+    },
+    {
+      "id": "practice-statistics-2-3",
+      "level_id": "statistics-2",
+      "order_index": 3,
+      "prompt": "En los datos 3, 4, 4, 5, 6, ¿cuál es la moda?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct_index": 1,
+      "explanation": "La moda es el valor que más se repite: 4 aparece dos veces."
+    },
+    {
+      "id": "practice-statistics-3-1",
+      "level_id": "statistics-3",
+      "order_index": 1,
+      "prompt": "Al lanzar una moneda equilibrada, ¿cuál es la probabilidad de obtener cara?",
+      "options": [
+        "1/4",
+        "1/3",
+        "1/2",
+        "1"
+      ],
+      "correct_index": 2,
+      "explanation": "Hay dos resultados igualmente posibles y uno es cara: 1/2."
+    },
+    {
+      "id": "practice-statistics-3-2",
+      "level_id": "statistics-3",
+      "order_index": 2,
+      "prompt": "En una bolsa hay 3 bolas rojas y 1 azul. ¿Qué color tiene mayor probabilidad de salir?",
+      "options": [
+        "Azul",
+        "Rojo",
+        "Ambos igual",
+        "Ninguno"
+      ],
+      "correct_index": 1,
+      "explanation": "Hay más bolas rojas (3 de 4), así que rojo es más probable."
+    },
+    {
+      "id": "practice-statistics-3-3",
+      "level_id": "statistics-3",
+      "order_index": 3,
+      "prompt": "Al lanzar un dado común, ¿cuántos resultados posibles tiene el evento “obtener un número mayor que 4”?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct_index": 1,
+      "explanation": "Los resultados mayores que 4 son 5 y 6: dos resultados."
+    },
+    {
+      "id": "practice-science-1-1",
+      "level_id": "science-1",
+      "order_index": 1,
+      "prompt": "¿Cuál de estos elementos es un ser vivo?",
+      "options": [
+        "Una roca",
+        "Un hongo",
+        "Una nube",
+        "El agua"
+      ],
+      "correct_index": 1,
+      "explanation": "Los hongos son organismos vivos: crecen, se nutren y se reproducen."
+    },
+    {
+      "id": "practice-science-1-2",
+      "level_id": "science-1",
+      "order_index": 2,
+      "prompt": "En una cadena alimentaria, ¿qué organismo suele producir su propio alimento?",
+      "options": [
+        "Una planta",
+        "Un zorro",
+        "Un águila",
+        "Un hongo descomponedor"
+      ],
+      "correct_index": 0,
+      "explanation": "Las plantas son productores porque elaboran alimento mediante la fotosíntesis."
+    },
+    {
+      "id": "practice-science-1-3",
+      "level_id": "science-1",
+      "order_index": 3,
+      "prompt": "¿Qué necesitan normalmente los seres vivos para sobrevivir?",
+      "options": [
+        "Solo luz",
+        "Agua y recursos adecuados",
+        "Plástico",
+        "Metal"
+      ],
+      "correct_index": 1,
+      "explanation": "Los seres vivos necesitan agua y recursos propios de su especie y ambiente."
+    },
+    {
+      "id": "practice-science-2-1",
+      "level_id": "science-2",
+      "order_index": 1,
+      "prompt": "¿En qué estado se encuentra el hielo?",
+      "options": [
+        "Líquido",
+        "Gaseoso",
+        "Sólido",
+        "Plasma"
+      ],
+      "correct_index": 2,
+      "explanation": "El hielo es agua en estado sólido."
+    },
+    {
+      "id": "practice-science-2-2",
+      "level_id": "science-2",
+      "order_index": 2,
+      "prompt": "¿Qué cambio ocurre cuando el agua líquida pasa a vapor?",
+      "options": [
+        "Congelación",
+        "Evaporación",
+        "Condensación",
+        "Fusión"
+      ],
+      "correct_index": 1,
+      "explanation": "La evaporación transforma el agua líquida en vapor."
+    },
+    {
+      "id": "practice-science-2-3",
+      "level_id": "science-2",
+      "order_index": 3,
+      "prompt": "¿Cuál es una fuente de energía renovable?",
+      "options": [
+        "Carbón",
+        "Petróleo",
+        "Energía solar",
+        "Gas natural"
+      ],
+      "correct_index": 2,
+      "explanation": "La energía solar proviene del Sol y se renueva de forma natural."
+    },
+    {
+      "id": "practice-science-3-1",
+      "level_id": "science-3",
+      "order_index": 1,
+      "prompt": "Un estudiante quiere saber si la luz influye en el crecimiento de una planta. ¿Qué debería mantener igual?",
+      "options": [
+        "La cantidad de agua y el tipo de planta",
+        "Cambiar el suelo en cada prueba",
+        "Usar plantas de especies distintas",
+        "No registrar los resultados"
+      ],
+      "correct_index": 0,
+      "explanation": "Para evaluar el efecto de la luz, conviene controlar otros factores como agua y especie."
+    },
+    {
+      "id": "practice-science-3-2",
+      "level_id": "science-3",
+      "order_index": 2,
+      "prompt": "¿Qué instrumento se utiliza para medir la temperatura?",
+      "options": [
+        "Regla",
+        "Termómetro",
+        "Balanza",
+        "Cronómetro"
+      ],
+      "correct_index": 1,
+      "explanation": "El termómetro mide la temperatura."
+    },
+    {
+      "id": "practice-science-3-3",
+      "level_id": "science-3",
+      "order_index": 3,
+      "prompt": "Si un experimento no produce el resultado esperado, ¿qué es lo más científico?",
+      "options": [
+        "Cambiar los datos",
+        "Ocultar el resultado",
+        "Revisar el procedimiento y repetirlo",
+        "Afirmar que la hipótesis siempre era correcta"
+      ],
+      "correct_index": 2,
+      "explanation": "La ciencia requiere revisar el método, registrar lo ocurrido y repetir cuando sea necesario."
+    },
+    {
+      "id": "practice-culture-1-1",
+      "level_id": "culture-1",
+      "order_index": 1,
+      "prompt": "¿En qué continente se encuentra Colombia?",
+      "options": [
+        "Europa",
+        "América",
+        "Asia",
+        "África"
+      ],
+      "correct_index": 1,
+      "explanation": "Colombia está ubicada en América del Sur."
+    },
+    {
+      "id": "practice-culture-1-2",
+      "level_id": "culture-1",
+      "order_index": 2,
+      "prompt": "¿Cuál es el océano que baña la costa occidental de Colombia?",
+      "options": [
+        "Atlántico",
+        "Índico",
+        "Pacífico",
+        "Ártico"
+      ],
+      "correct_index": 2,
+      "explanation": "La costa occidental colombiana limita con el océano Pacífico."
+    },
+    {
+      "id": "practice-culture-1-3",
+      "level_id": "culture-1",
+      "order_index": 3,
+      "prompt": "¿Cuál es la capital de Colombia?",
+      "options": [
+        "Medellín",
+        "Cali",
+        "Cartagena",
+        "Bogotá"
+      ],
+      "correct_index": 3,
+      "explanation": "Bogotá es la capital de Colombia."
+    },
+    {
+      "id": "practice-culture-2-1",
+      "level_id": "culture-2",
+      "order_index": 1,
+      "prompt": "¿Cuál de estos acontecimientos ocurrió primero?",
+      "options": [
+        "Independencia de Colombia (1810)",
+        "Llegada del ser humano a la Luna (1969)",
+        "Caída del Muro de Berlín (1989)",
+        "Creación de internet moderno (décadas de 1990)"
+      ],
+      "correct_index": 0,
+      "explanation": "El proceso de independencia de Colombia comenzó en 1810, mucho antes de los demás acontecimientos."
+    },
+    {
+      "id": "practice-culture-2-2",
+      "level_id": "culture-2",
+      "order_index": 2,
+      "prompt": "¿Qué fuente permite conocer un hecho histórico a partir de un objeto de la época?",
+      "options": [
+        "Fuente material",
+        "Pronóstico del tiempo",
+        "Opinión sin evidencia",
+        "Publicidad actual"
+      ],
+      "correct_index": 0,
+      "explanation": "Los objetos, edificios y herramientas son fuentes materiales para estudiar el pasado."
+    },
+    {
+      "id": "practice-culture-2-3",
+      "level_id": "culture-2",
+      "order_index": 3,
+      "prompt": "¿Para qué sirve una línea de tiempo?",
+      "options": [
+        "Ordenar acontecimientos cronológicamente",
+        "Medir distancias",
+        "Calcular áreas",
+        "Clasificar animales"
+      ],
+      "correct_index": 0,
+      "explanation": "Una línea de tiempo organiza acontecimientos según cuándo sucedieron."
+    },
+    {
+      "id": "practice-culture-3-1",
+      "level_id": "culture-3",
+      "order_index": 1,
+      "prompt": "¿Cuál es una práctica segura al recibir un enlace desconocido?",
+      "options": [
+        "Abrirlo de inmediato",
+        "Compartir la contraseña",
+        "Verificar quién lo envió y el destino",
+        "Descargar cualquier archivo"
+      ],
+      "correct_index": 2,
+      "explanation": "Verificar el remitente y la dirección ayuda a evitar fraudes y sitios maliciosos."
+    },
+    {
+      "id": "practice-culture-3-2",
+      "level_id": "culture-3",
+      "order_index": 2,
+      "prompt": "¿Qué acción ayuda a proteger los datos personales en internet?",
+      "options": [
+        "Publicar la dirección de casa",
+        "Usar contraseñas únicas y robustas",
+        "Compartir códigos de acceso",
+        "Usar la misma contraseña en todo"
+      ],
+      "correct_index": 1,
+      "explanation": "Las contraseñas únicas y robustas reducen el riesgo de que una cuenta comprometida afecte otras."
+    },
+    {
+      "id": "practice-culture-3-3",
+      "level_id": "culture-3",
+      "order_index": 3,
+      "prompt": "¿Qué significa contrastar información?",
+      "options": [
+        "Creer la primera publicación",
+        "Comparar con fuentes confiables e independientes",
+        "Compartir sin leer",
+        "Eliminar las fuentes"
+      ],
+      "correct_index": 1,
+      "explanation": "Contrastar implica comparar la información con otras fuentes confiables antes de aceptarla."
+    },
+    {
+      "id": "practice-math-1-4",
+      "level_id": "math-1",
+      "order_index": 4,
+      "prompt": "Una caja tiene 7 filas con 8 fichas en cada fila. ¿Cuántas fichas hay?",
+      "options": ["48", "54", "56", "64"],
+      "correct_index": 2,
+      "explanation": "Multiplicamos 7 × 8 y obtenemos 56 fichas."
+    },
+    {
+      "id": "practice-math-2-4",
+      "level_id": "math-2",
+      "order_index": 4,
+      "prompt": "¿Cuánto es el 25 % de 80?",
+      "options": ["15", "20", "25", "40"],
+      "correct_index": 1,
+      "explanation": "El 25 % es la cuarta parte. 80 ÷ 4 = 20."
+    },
+    {
+      "id": "practice-math-3-4",
+      "level_id": "math-3",
+      "order_index": 4,
+      "prompt": "Hay 3 cajas con 24 lápices cada una. Si se reparten 11 lápices, ¿cuántos quedan?",
+      "options": ["61", "62", "71", "83"],
+      "correct_index": 0,
+      "explanation": "Primero calculamos 3 × 24 = 72. Luego 72 − 11 = 61."
+    },
+    {
+      "id": "practice-logic-1-4",
+      "level_id": "logic-1",
+      "order_index": 4,
+      "prompt": "¿Qué número continúa la secuencia 3, 6, 9, 12, ...?",
+      "options": ["13", "14", "15", "18"],
+      "correct_index": 2,
+      "explanation": "Cada número aumenta de 3 en 3, así que después de 12 viene 15."
+    },
+    {
+      "id": "practice-logic-2-4",
+      "level_id": "logic-2",
+      "order_index": 4,
+      "prompt": "El libro rojo está a la izquierda del azul. El verde está a la derecha del azul. ¿Cuál queda en el centro?",
+      "options": ["El rojo", "El azul", "El verde", "No se puede saber"],
+      "correct_index": 1,
+      "explanation": "El orden es rojo, azul y verde; por eso el azul queda en el centro."
+    },
+    {
+      "id": "practice-logic-3-4",
+      "level_id": "logic-3",
+      "order_index": 4,
+      "prompt": "En una carrera, Eva llegó antes que Tomás y Tomás antes que Sara. ¿Quién llegó en segundo lugar?",
+      "options": ["Eva", "Tomás", "Sara", "No se sabe"],
+      "correct_index": 1,
+      "explanation": "El orden de llegada fue Eva, Tomás y Sara. Tomás quedó segundo."
+    },
+    {
+      "id": "practice-statistics-1-4",
+      "level_id": "statistics-1",
+      "order_index": 4,
+      "prompt": "En una encuesta, 8 estudiantes eligen manzana y 5 eligen pera. ¿Cuántos estudiantes respondieron?",
+      "options": ["3", "8", "13", "40"],
+      "correct_index": 2,
+      "explanation": "Sumamos las respuestas: 8 + 5 = 13 estudiantes."
+    },
+    {
+      "id": "practice-statistics-2-4",
+      "level_id": "statistics-2",
+      "order_index": 4,
+      "prompt": "¿Cuál es el promedio de 5, 7 y 9?",
+      "options": ["6", "7", "8", "21"],
+      "correct_index": 1,
+      "explanation": "Sumamos 5 + 7 + 9 = 21 y dividimos entre 3: el promedio es 7."
+    },
+    {
+      "id": "practice-statistics-3-4",
+      "level_id": "statistics-3",
+      "order_index": 4,
+      "prompt": "Una bolsa tiene 2 bolas azules y 6 rojas. ¿Qué fracción de las bolas es azul?",
+      "options": ["1/4", "1/3", "2/3", "3/4"],
+      "correct_index": 0,
+      "explanation": "Hay 2 bolas azules de un total de 8. La fracción 2/8 se simplifica a 1/4."
+    },
+    {
+      "id": "practice-science-1-4",
+      "level_id": "science-1",
+      "order_index": 4,
+      "prompt": "¿Qué relación describe mejor una cadena alimentaria?",
+      "options": ["Cómo pasa la energía entre seres vivos", "Cómo se forman las rocas", "Cómo cambia el clima cada hora", "Cómo se miden las distancias"],
+      "correct_index": 0,
+      "explanation": "Una cadena alimentaria muestra cómo se transfiere energía cuando unos organismos sirven de alimento a otros."
+    },
+    {
+      "id": "practice-science-2-4",
+      "level_id": "science-2",
+      "order_index": 4,
+      "prompt": "¿Qué cambio de estado ocurre cuando el vapor se enfría y forma gotas de agua?",
+      "options": ["Fusión", "Evaporación", "Condensación", "Solidificación"],
+      "correct_index": 2,
+      "explanation": "La condensación sucede cuando un gas se enfría y pasa al estado líquido."
+    },
+    {
+      "id": "practice-science-3-4",
+      "level_id": "science-3",
+      "order_index": 4,
+      "prompt": "Para comparar dos plantas, una con luz y otra sin luz, ¿qué conviene mantener igual?",
+      "options": ["La cantidad de agua y el tipo de planta", "La luz que recibe cada una", "El resultado esperado", "El lugar de cada planta cada día"],
+      "correct_index": 0,
+      "explanation": "Mantener iguales el agua y el tipo de planta ayuda a comparar el efecto de la luz."
+    },
+    {
+      "id": "practice-culture-1-4",
+      "level_id": "culture-1",
+      "order_index": 4,
+      "prompt": "¿Cuál es el océano más grande de la Tierra?",
+      "options": ["Atlántico", "Índico", "Pacífico", "Ártico"],
+      "correct_index": 2,
+      "explanation": "El océano Pacífico es el más extenso del planeta."
+    },
+    {
+      "id": "practice-culture-2-4",
+      "level_id": "culture-2",
+      "order_index": 4,
+      "prompt": "¿Qué información permite ubicar mejor un acontecimiento en una línea de tiempo?",
+      "options": ["Su fecha o período", "El color del papel", "El tamaño del dibujo", "El nombre del autor actual"],
+      "correct_index": 0,
+      "explanation": "Las fechas o períodos permiten ordenar los acontecimientos cronológicamente."
+    },
+    {
+      "id": "practice-culture-3-4",
+      "level_id": "culture-3",
+      "order_index": 4,
+      "prompt": "Una persona desconocida te pide tu contraseña por un mensaje. ¿Qué debes hacer?",
+      "options": ["Enviarla para ayudar", "No compartirla y avisar a un adulto de confianza", "Publicarla en un comentario", "Usarla como respuesta"],
+      "correct_index": 1,
+      "explanation": "Las contraseñas son privadas. No las compartas y consulta a un adulto de confianza."
+    },
+    {
+      "id": "practice-chess-1-4",
+      "level_id": "chess-1",
+      "order_index": 4,
+      "prompt": "¿Cómo se mueve una torre en el ajedrez?",
+      "options": ["En diagonal", "En líneas rectas por filas y columnas", "En forma de L", "Solo una casilla en diagonal"],
+      "correct_index": 1,
+      "explanation": "La torre se mueve en línea recta por filas o columnas, siempre que no haya piezas bloqueando el camino."
+    },
+    {
+      "id": "practice-chess-2-4",
+      "level_id": "chess-2",
+      "order_index": 4,
+      "prompt": "¿Qué pieza de ajedrez puede saltar sobre otras piezas?",
+      "options": ["El alfil", "La torre", "El caballo", "La reina"],
+      "correct_index": 2,
+      "explanation": "El caballo es la única pieza que puede saltar sobre otras piezas."
+    },
+    {
+      "id": "practice-chess-3-4",
+      "level_id": "chess-3",
+      "order_index": 4,
+      "prompt": "¿Por qué un alfil permanece siempre en casillas del mismo color?",
+      "options": ["Porque se mueve en diagonal", "Porque solo avanza hacia adelante", "Porque salta como el caballo", "Porque cambia de color al capturar"],
+      "correct_index": 0,
+      "explanation": "Al moverse en diagonales, el alfil permanece en casillas del mismo color."
+    },
+    {
+      "id": "practice-chess-4-4",
+      "level_id": "chess-4",
+      "order_index": 4,
+      "prompt": "¿Qué movimientos combina la reina?",
+      "options": ["Los del peón y el caballo", "Los de la torre y el alfil", "Solo los del caballo", "Solo los del rey"],
+      "correct_index": 1,
+      "explanation": "La reina puede moverse como torre en líneas rectas y como alfil en diagonales."
+    },
+    {
+      "id": "practice-chess-5-4",
+      "level_id": "chess-5",
+      "order_index": 4,
+      "prompt": "¿Qué significa que un rey esté en jaque?",
+      "options": ["Que está amenazado por una pieza rival", "Que el juego terminó en empate", "Que puede moverse como un caballo", "Que ya ganó la partida"],
+      "correct_index": 0,
+      "explanation": "Hay jaque cuando una pieza rival amenaza capturar al rey en su siguiente movimiento."
+    },
+    {
+      "id": "practice-domino-1-4",
+      "level_id": "domino-1",
+      "order_index": 4,
+      "prompt": "En un extremo abierto de la partida hay un 5. ¿Qué ficha puede encajar allí?",
+      "options": ["2-4", "5-1", "3-6", "0-2"],
+      "correct_index": 1,
+      "explanation": "La ficha 5-1 tiene un extremo con 5 y puede colocarse junto al extremo abierto."
+    },
+    {
+      "id": "practice-domino-2-4",
+      "level_id": "domino-2",
+      "order_index": 4,
+      "prompt": "¿Qué característica tiene una ficha doble?",
+      "options": ["Sus dos extremos muestran el mismo número", "No tiene puntos", "Sus extremos siempre suman siete", "Solo puede jugarse al final"],
+      "correct_index": 0,
+      "explanation": "Una ficha doble tiene el mismo número de puntos en ambos extremos, como 4-4."
+    },
+    {
+      "id": "practice-domino-3-4",
+      "level_id": "domino-3",
+      "order_index": 4,
+      "prompt": "¿Cuál es la suma de puntos de la ficha 3-5?",
+      "options": ["2", "8", "15", "35"],
+      "correct_index": 1,
+      "explanation": "Sumamos los puntos de los dos extremos: 3 + 5 = 8."
+    },
+    {
+      "id": "practice-domino-4-4",
+      "level_id": "domino-4",
+      "order_index": 4,
+      "prompt": "¿Qué estrategia ayuda a recordar qué números siguen disponibles?",
+      "options": ["Observar y llevar cuenta de las fichas jugadas", "Ignorar los extremos", "Cambiar las reglas", "Jugar sin mirar la mesa"],
+      "correct_index": 0,
+      "explanation": "Observar las fichas jugadas y recordar sus números ayuda a deducir qué opciones quedan."
+    }
+  ],
+  "libraryLessons": [
+    {
+      "id": 1,
+      "category": "Matemáticas",
+      "icon": "🔢",
+      "title": "El mundo de los números",
+      "description": "Descubre trucos para calcular y resolver operaciones.",
+      "level": "Principiante",
+      "time": "5 minutos",
+      "color": "math",
+      "content": [
+        "Los números están presentes en casi todo lo que hacemos: contar objetos, medir distancias, calcular precios y mucho más.",
+        "Una forma sencilla de multiplicar por 5 es multiplicar primero por 10 y después dividir el resultado entre 2.",
+        "Ejemplo: 24 × 5 = 240 ÷ 2 = 120."
+      ],
+      "question": "¿Cuánto es 36 × 5?",
+      "answers": [
+        "160",
+        "180",
+        "200"
+      ],
+      "correct": "180",
+      "explanation": "¡Muy bien! 36 × 10 = 360 y 360 ÷ 2 = 180."
+    },
+    {
+      "id": 2,
+      "category": "Lógica",
+      "icon": "🧠",
+      "title": "Entrena tu pensamiento",
+      "description": "Aprende a encontrar patrones y resolver acertijos.",
+      "level": "Principiante",
+      "time": "4 minutos",
+      "color": "logic",
+      "content": [
+        "El pensamiento lógico nos ayuda a analizar situaciones y encontrar soluciones mediante pistas y razonamiento.",
+        "Una estrategia útil es observar qué cambia y qué se mantiene en una secuencia.",
+        "Por ejemplo, en la secuencia 2, 4, 6, 8, cada número aumenta de dos en dos."
+      ],
+      "question": "¿Qué número continúa la secuencia: 3, 6, 9, 12, ...?",
+      "answers": [
+        "14",
+        "15",
+        "18"
+      ],
+      "correct": "15",
+      "explanation": "¡Correcto! La secuencia aumenta de tres en tres."
+    },
+    {
+      "id": 3,
+      "category": "Ajedrez",
+      "icon": "♟️",
+      "title": "Primeros pasos en ajedrez",
+      "description": "Conoce las piezas y aprende cómo se mueven.",
+      "level": "Principiante",
+      "time": "6 minutos",
+      "color": "chess",
+      "content": [
+        "El ajedrez es un juego de estrategia en el que dos jugadores intentan proteger a su rey y dar jaque mate al rey contrario.",
+        "Cada pieza tiene un movimiento especial. La torre se mueve en línea recta por filas y columnas.",
+        "El alfil se mueve en diagonal, mientras que el caballo tiene un movimiento en forma de L."
+      ],
+      "question": "¿Qué pieza se mueve en forma de L?",
+      "answers": [
+        "La torre",
+        "El caballo",
+        "El alfil"
+      ],
+      "correct": "El caballo",
+      "explanation": "¡Excelente! El caballo es la pieza que se mueve en forma de L."
+    },
+    {
+      "id": 4,
+      "category": "Dominó",
+      "icon": "🎲",
+      "title": "Descubre los secretos del dominó",
+      "description": "Aprende a observar fichas, números y posibilidades.",
+      "level": "Principiante",
+      "time": "5 minutos",
+      "color": "domino",
+      "content": [
+        "El dominó es un juego de estrategia y observación que utiliza fichas divididas en dos partes.",
+        "Cada parte contiene una cantidad de puntos. Para colocar una ficha, normalmente debes hacer coincidir uno de sus extremos con el número que está en la mesa.",
+        "Observar las fichas disponibles te ayuda a tomar mejores decisiones."
+      ],
+      "question": "Si en la mesa hay un extremo con 4 puntos, ¿qué ficha puedes colocar allí?",
+      "answers": [
+        "2-3",
+        "4-6",
+        "1-2"
+      ],
+      "correct": "4-6",
+      "explanation": "¡Así es! La ficha 4-6 tiene un extremo con cuatro puntos."
+    },
+    {
+      "id": 5,
+      "category": "Ciencias",
+      "icon": "🔬",
+      "title": "Curiosidades científicas",
+      "description": "Explora algunos datos sorprendentes sobre nuestro mundo.",
+      "level": "Principiante",
+      "time": "4 minutos",
+      "color": "science",
+      "content": [
+        "La ciencia nos permite comprender cómo funciona el mundo mediante la observación, las preguntas y los experimentos.",
+        "El agua puede encontrarse en tres estados principales: sólido, líquido y gaseoso.",
+        "El hielo es agua en estado sólido, el agua que bebemos es líquida y el vapor de agua es gaseoso."
+      ],
+      "question": "¿En qué estado se encuentra el hielo?",
+      "answers": [
+        "Líquido",
+        "Gaseoso",
+        "Sólido"
+      ],
+      "correct": "Sólido",
+      "explanation": "¡Muy bien! El hielo es agua en estado sólido."
+    },
+    {
+      "id": 6,
+      "category": "Cultura general",
+      "icon": "🌎",
+      "title": "Exploradores del conocimiento",
+      "description": "Aprende datos interesantes sobre el planeta y el universo.",
+      "level": "Principiante",
+      "time": "5 minutos",
+      "color": "general",
+      "content": [
+        "Nuestro planeta se llama Tierra y forma parte del sistema solar.",
+        "La Tierra gira alrededor del Sol y también gira sobre su propio eje.",
+        "El movimiento de rotación de la Tierra es el responsable de que tengamos el día y la noche."
+      ],
+      "question": "¿Alrededor de qué estrella gira la Tierra?",
+      "answers": [
+        "La Luna",
+        "El Sol",
+        "Marte"
+      ],
+      "correct": "El Sol",
+      "explanation": "¡Correcto! La Tierra gira alrededor del Sol."
+    },
+    {
+      "id": "library-math-fractions",
+      "category": "Matemáticas",
+      "icon": "🍰",
+      "title": "Fracciones en partes iguales",
+      "description": "Representa partes de una unidad y reconoce fracciones equivalentes.",
+      "level": "Principiante",
+      "time": "5 minutos",
+      "color": "math",
+      "content": [
+        "Una fracción representa una o varias partes iguales de un todo. El denominador indica en cuántas partes iguales se dividió el todo.",
+        "El numerador indica cuántas de esas partes estamos contando. Por ejemplo, 3/4 significa tres partes de un total de cuatro.",
+        "Dos fracciones pueden representar la misma cantidad. Por ejemplo, 1/2 y 2/4 son equivalentes."
+      ],
+      "question": "¿Cuál de estas fracciones equivale a 1/2?",
+      "answers": ["1/3", "2/4", "3/4"],
+      "correct": "2/4",
+      "explanation": "2/4 equivale a 1/2 porque, al simplificar numerador y denominador entre 2, obtenemos 1/2."
+    },
+    {
+      "id": "library-logic-problems",
+      "category": "Lógica",
+      "icon": "🧩",
+      "title": "Pasos para resolver problemas",
+      "description": "Organiza pistas, identifica lo que sabes y comprueba tu respuesta.",
+      "level": "Intermedio",
+      "time": "5 minutos",
+      "color": "logic",
+      "content": [
+        "Antes de resolver un problema, lee con calma y encuentra la pregunta principal.",
+        "Separa los datos importantes de los que no necesitas. Después elige una estrategia: dibujar, hacer una tabla, buscar un patrón o realizar operaciones.",
+        "Al terminar, revisa si la respuesta tiene sentido y si realmente responde la pregunta."
+      ],
+      "question": "Después de obtener una respuesta, ¿qué conviene hacer?",
+      "answers": ["Comprobar si tiene sentido", "Cambiar los datos", "Ignorar la pregunta", "Elegir otra respuesta al azar"],
+      "correct": "Comprobar si tiene sentido",
+      "explanation": "Comprobar el resultado ayuda a detectar errores y confirmar que responde lo que se preguntó."
+    },
+    {
+      "id": "library-statistics-data",
+      "category": "Estadística",
+      "icon": "📊",
+      "title": "Leer y comparar datos",
+      "description": "Interpreta tablas y gráficas para encontrar información.",
+      "level": "Principiante",
+      "time": "4 minutos",
+      "color": "general",
+      "content": [
+        "Los datos son información que podemos reunir para responder preguntas. Una tabla ayuda a organizarlos.",
+        "En una gráfica de barras, cada barra representa una categoría. La altura de la barra muestra cuántas veces aparece o qué cantidad tiene.",
+        "Para comparar categorías, observa sus valores y revisa que la escala de la gráfica empiece y avance de forma clara."
+      ],
+      "question": "En una gráfica de barras, ¿qué suele indicar una barra más alta?",
+      "answers": ["Una cantidad mayor", "Una fecha más antigua", "Un color más claro", "Que no hay datos"],
+      "correct": "Una cantidad mayor",
+      "explanation": "Cuando la escala es regular, una barra más alta representa una cantidad o frecuencia mayor."
+    },
+    {
+      "id": "library-science-water-cycle",
+      "category": "Ciencias",
+      "icon": "💧",
+      "title": "El viaje de una gota de agua",
+      "description": "Conoce cómo el agua cambia de estado y circula en la naturaleza.",
+      "level": "Principiante",
+      "time": "5 minutos",
+      "color": "science",
+      "content": [
+        "El Sol calienta el agua de mares, ríos y lagos. Parte de esa agua se evapora y sube a la atmósfera como vapor.",
+        "Cuando el vapor se enfría, se condensa en pequeñas gotas que forman las nubes.",
+        "El agua vuelve a la superficie como precipitación, por ejemplo lluvia o nieve, y puede regresar a ríos y océanos."
+      ],
+      "question": "¿Cómo se llama el cambio de vapor de agua a pequeñas gotas?",
+      "answers": ["Evaporación", "Condensación", "Fusión"],
+      "correct": "Condensación",
+      "explanation": "La condensación ocurre cuando el vapor se enfría y pasa a formar gotas líquidas."
+    },
+    {
+      "id": "library-science-solar-system",
+      "category": "Ciencias",
+      "icon": "🪐",
+      "title": "Nuestro sistema solar",
+      "description": "Explora el Sol, los planetas y sus movimientos.",
+      "level": "Principiante",
+      "time": "5 minutos",
+      "color": "science",
+      "content": [
+        "El sistema solar está formado por el Sol y los cuerpos que se mantienen a su alrededor por la gravedad.",
+        "Los planetas orbitan el Sol. La Tierra tarda aproximadamente un año en completar una órbita.",
+        "La Tierra también gira sobre su eje. Una vuelta completa dura cerca de 24 horas y produce el ciclo del día y la noche."
+      ],
+      "question": "¿Qué movimiento de la Tierra produce el día y la noche?",
+      "answers": ["La rotación sobre su eje", "La órbita alrededor de la Luna", "El cambio de estaciones"],
+      "correct": "La rotación sobre su eje",
+      "explanation": "Al girar sobre su eje, distintas partes de la Tierra reciben la luz del Sol y luego quedan en sombra."
+    },
+    {
+      "id": "library-digital-safety",
+      "category": "Cultura digital",
+      "icon": "🔐",
+      "title": "Cuida tu información en internet",
+      "description": "Aprende hábitos sencillos para navegar y comunicarte con seguridad.",
+      "level": "Principiante",
+      "time": "4 minutos",
+      "color": "general",
+      "content": [
+        "La información personal incluye datos como tu dirección, teléfono, contraseñas y ubicación. No es necesario compartirlos con desconocidos.",
+        "Antes de abrir un enlace o descargar un archivo, verifica quién lo envió y consulta a un adulto de confianza si tienes dudas.",
+        "Usa contraseñas diferentes y difíciles de adivinar. Nunca compartas códigos de acceso, aunque alguien los solicite por mensaje."
+      ],
+      "question": "¿Qué debes hacer si una persona desconocida te pide tu contraseña?",
+      "answers": ["Compartirla para ser amable", "No compartirla y pedir ayuda a un adulto de confianza", "Publicarla en un juego", "Usarla como nombre de usuario"],
+      "correct": "No compartirla y pedir ayuda a un adulto de confianza",
+      "explanation": "Las contraseñas son privadas. No las compartas y consulta a un adulto de confianza ante una petición sospechosa."
+    }
+  ],
+  "discoveryActivities": [
+    {
+      "id": "logic-1",
+      "category": "logic",
+      "title": "La secuencia misteriosa",
+      "prompt": "¿Qué número continúa la secuencia: 2, 4, 6, 8, ...?",
+      "options": [
+        "9",
+        "10",
+        "12",
+        "14"
+      ],
+      "correct_index": 1,
+      "explanation": "¡Correcto! La secuencia aumenta de 2 en 2.",
+      "points": 10
+    },
+    {
+      "id": "logic-2",
+      "category": "logic",
+      "title": "El número perdido",
+      "prompt": "¿Qué número falta: 5, 10, 15, __, 25?",
+      "options": [
+        "18",
+        "19",
+        "20",
+        "22"
+      ],
+      "correct_index": 2,
+      "explanation": "¡Muy bien! Los números aumentan de 5 en 5.",
+      "points": 10
+    },
+    {
+      "id": "math-1",
+      "category": "math",
+      "title": "Cálculo rápido",
+      "prompt": "¿Cuánto es 8 × 7?",
+      "options": [
+        "48",
+        "54",
+        "56",
+        "64"
+      ],
+      "correct_index": 2,
+      "explanation": "¡Excelente! 8 multiplicado por 7 es 56.",
+      "points": 10
+    },
+    {
+      "id": "patterns-1",
+      "category": "patterns",
+      "title": "Descubre el patrón",
+      "prompt": "Si la secuencia es: 🔴 🔵 🔴 🔵 🔴, ¿qué sigue?",
+      "options": [
+        "🔴",
+        "🔵",
+        "🟢",
+        "🟡"
+      ],
+      "correct_index": 1,
+      "explanation": "¡Lo descubriste! Los colores se alternan entre rojo y azul.",
+      "points": 10
+    },
+    {
+      "id": "logic-3",
+      "category": "logic",
+      "title": "Orden de llegada",
+      "prompt": "Mila llegó antes que Leo, y Leo llegó antes que Sol. ¿Quién llegó en segundo lugar?",
+      "options": ["Mila", "Leo", "Sol", "No se puede saber"],
+      "correct_index": 1,
+      "explanation": "El orden es Mila, Leo y Sol. Leo llegó en segundo lugar.",
+      "points": 10
+    },
+    {
+      "id": "math-2",
+      "category": "math",
+      "title": "El reto del cuarto",
+      "prompt": "¿Cuánto es un cuarto de 36?",
+      "options": ["6", "8", "9", "12"],
+      "correct_index": 2,
+      "explanation": "Un cuarto significa dividir entre 4. 36 ÷ 4 = 9.",
+      "points": 10
+    },
+    {
+      "id": "patterns-2",
+      "category": "patterns",
+      "title": "Figuras que se repiten",
+      "prompt": "¿Qué figura sigue en la secuencia: ⭐, ⭐, 🔺, ⭐, ⭐, 🔺, ...?",
+      "options": ["⭐", "🔺", "⚪", "🟦"],
+      "correct_index": 0,
+      "explanation": "El patrón repite dos estrellas y un triángulo. Después del triángulo vuelven dos estrellas.",
+      "points": 10
+    },
+    {
+      "id": "statistics-1",
+      "category": "statistics",
+      "title": "Cuenta las respuestas",
+      "prompt": "Cuatro estudiantes eligieron ajedrez y tres eligieron dominó. ¿Cuántos estudiantes respondieron?",
+      "options": ["1", "4", "7", "12"],
+      "correct_index": 2,
+      "explanation": "Sumamos las dos cantidades: 4 + 3 = 7 estudiantes.",
+      "points": 10
+    },
+    {
+      "id": "science-1",
+      "category": "science",
+      "title": "Necesidades de una planta",
+      "prompt": "¿Qué necesita una planta para crecer saludablemente?",
+      "options": ["Agua y luz", "Solo piedras", "Oscuridad permanente", "Juguetes"],
+      "correct_index": 0,
+      "explanation": "Las plantas necesitan agua, luz y otros elementos del ambiente para crecer.",
+      "points": 10
+    },
+    {
+      "id": "chess-1",
+      "category": "chess",
+      "title": "El salto del caballo",
+      "prompt": "¿Qué forma describe el movimiento del caballo?",
+      "options": ["Una línea recta", "Una diagonal larga", "Una L", "Un círculo"],
+      "correct_index": 2,
+      "explanation": "El caballo se mueve dos casillas en una dirección y una hacia un lado, formando una L.",
+      "points": 10
+    },
+    {
+      "id": "domino-1",
+      "category": "domino",
+      "title": "Fichas que encajan",
+      "prompt": "En la mesa hay un extremo con 6. ¿Qué ficha puede conectarse?",
+      "options": ["1-3", "2-5", "6-4", "0-2"],
+      "correct_index": 2,
+      "explanation": "La ficha 6-4 tiene un extremo con 6 y puede conectarse a ese lado.",
+      "points": 10
+    },
+    {
+      "id": "culture-1",
+      "category": "culture",
+      "title": "Continentes del mundo",
+      "prompt": "¿En qué continente se encuentra Colombia?",
+      "options": ["Asia", "América del Sur", "Europa", "Oceanía"],
+      "correct_index": 1,
+      "explanation": "Colombia se encuentra en América del Sur.",
+      "points": 10
+    }
+  ]
+}

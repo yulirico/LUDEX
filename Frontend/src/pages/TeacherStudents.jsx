@@ -36,6 +36,7 @@ export default function TeacherStudents() {
   const [loading, setLoading] = useState(true);
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [error, setError] = useState('');
+  const [reload, setReload] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -46,7 +47,8 @@ export default function TeacherStudents() {
       setDetail(null);
 
       try {
-        const result = await api.teacherSummary(group || null);
+        // Se carga el listado completo para conservar disponibles todos los grupos.
+        const result = await api.teacherSummary(null);
         if (active) setData(result);
       } catch (err) {
         if (active) setError(err.message || 'No fue posible cargar los estudiantes.');
@@ -60,15 +62,18 @@ export default function TeacherStudents() {
     return () => {
       active = false;
     };
-  }, [group]);
+  }, [reload]);
 
-  const students = data?.students || [];
+  const allStudents = data?.students || [];
+  const students = group
+    ? allStudents.filter(student => student.group_name === group)
+    : allStudents;
 
   const groups = useMemo(() => {
     return [...new Set(
-      students.map(student => student.group_name).filter(Boolean)
+      allStudents.map(student => student.group_name).filter(Boolean)
     )].sort();
-  }, [students]);
+  }, [allStudents]);
 
   const filteredStudents = useMemo(() => {
     const term = search.trim().toLowerCase();
@@ -172,7 +177,7 @@ export default function TeacherStudents() {
         {!loading && error && (
           <div className="students-error">
             {error}
-            <button onClick={() => setGroup(current => current)}>
+            <button onClick={() => setReload(value => value + 1)}>
               Volver a intentar
             </button>
           </div>
@@ -193,6 +198,7 @@ export default function TeacherStudents() {
                   <th>Grupo</th>
                   <th>Niveles</th>
                   <th>Puntos</th>
+                  <th>Actividades</th>
                   <th>Precisión</th>
                   <th>Estado</th>
                   <th>Perfil</th>
@@ -214,6 +220,7 @@ export default function TeacherStudents() {
                         {student.completed_levels || 0} / {student.total_levels || 0}
                       </td>
                       <td>{student.total_points || 0}</td>
+                      <td>{student.activity_count || 0}</td>
                       <td>
                         {student.accuracy_percent === null ||
                         student.accuracy_percent === undefined
@@ -289,6 +296,33 @@ export default function TeacherStudents() {
             </div>
           </div>
 
+          <div className="students-detail-stats">
+            <div>
+              <span>Prácticas completadas</span>
+              <strong>{detail.activity_summary?.practice_sessions || 0}</strong>
+            </div>
+            <div>
+              <span>Precisión en práctica</span>
+              <strong>
+                {detail.activity_summary?.practice_accuracy_percent == null
+                  ? 'Sin datos'
+                  : `${detail.activity_summary.practice_accuracy_percent}%`}
+              </strong>
+            </div>
+            <div>
+              <span>Lecciones de biblioteca</span>
+              <strong>{detail.activity_summary?.library_lessons_completed || 0}</strong>
+            </div>
+            <div>
+              <span>Descubrimiento</span>
+              <strong>
+                {detail.activity_summary?.discovery_correct_attempts || 0}
+                {' / '}
+                {detail.activity_summary?.discovery_attempts || 0}
+              </strong>
+            </div>
+          </div>
+
           <div className="students-detail-columns">
             <article className="students-detail-card">
               <h3>Diagnóstico inicial</h3>
@@ -300,6 +334,45 @@ export default function TeacherStudents() {
                 </>
               ) : (
                 <p>El estudiante todavía no tiene un diagnóstico registrado.</p>
+              )}
+            </article>
+
+            <article className="students-detail-card">
+              <h3>Actividad educativa reciente</h3>
+              {detail.report?.recent_activities?.length > 0 ? (
+                <div className="students-progress-list">
+                  {detail.report.recent_activities.map((activity, index) => {
+                    const typeLabels = {
+                      challenge: 'Reto',
+                      practice: 'Práctica',
+                      discovery: 'Descubrimiento',
+                      library: 'Biblioteca'
+                    };
+                    const result = activity.correct == null
+                      ? activity.activity_type === 'practice' && activity.total_count > 0
+                        ? `${activity.correct_count} de ${activity.total_count} correctas`
+                        : 'Completada'
+                      : activity.correct
+                        ? 'Correcto'
+                        : 'Revisar';
+                    return (
+                      <div className="students-progress-row" key={`${activity.activity_type}-${activity.occurred_at}-${index}`}>
+                        <span>
+                          {typeLabels[activity.activity_type] || activity.activity_type}
+                          {' · '}
+                          {activity.title || 'Actividad'}
+                          {' · '}
+                          {formatDate(activity.occurred_at)}
+                        </span>
+                        <span className={activity.correct === 0 ? 'progress-pending' : 'progress-complete'}>
+                          {result}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <p>Aún no hay actividad educativa registrada.</p>
               )}
             </article>
 

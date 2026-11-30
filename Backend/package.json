@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "seed": "node seed.js",
+    "seed:content": "node seedContent.js",
     "test": "node --test"
   },
   "dependencies": {

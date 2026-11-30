@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { api } from '../api';
+import AdminContentManager from '../components/AdminContentManager';
 
 const ROLE_LABEL = {
   student: 'Estudiante',
@@ -23,7 +24,6 @@ export default function AdminPanel() {
 
   const [form, setForm] = useState({ ...EMPTY_FORM });
   const [editingUser, setEditingUser] = useState(null);
-  const [editingChallenge, setEditingChallenge] = useState(null);
 
   const [search, setSearch] = useState('');
   const [roleFilter, setRoleFilter] = useState('all');
@@ -157,65 +157,6 @@ useEffect(() => {
       setError(err.message);
     }
   }
-
-
-async function saveChallenge() {
-  setError('');
-  setMsg('');
-
-  if (!editingChallenge.prompt.trim()) {
-    setError('La pregunta no puede estar vacía.');
-    return;
-  }
-
-  if (!Array.isArray(editingChallenge.options) ||
-      editingChallenge.options.length < 2 ||
-      editingChallenge.options.length > 6 ||
-      editingChallenge.options.some(option => !option.trim())) {
-    setError('El reto debe tener entre 2 y 6 opciones válidas.');
-    return;
-  }
-
-  if (
-    editingChallenge.correct_index < 0 ||
-    editingChallenge.correct_index >= editingChallenge.options.length
-  ) {
-    setError('Selecciona una respuesta correcta válida.');
-    return;
-  }
-
-  if (
-    !Number.isInteger(Number(editingChallenge.points)) ||
-    Number(editingChallenge.points) < 1 ||
-    Number(editingChallenge.points) > 1000
-  ) {
-    setError('Los puntos deben estar entre 1 y 1000.');
-    return;
-  }
-
-  try {
-    setLoading(true);
-
-    await api.adminUpdateChallenge(editingChallenge.id, {
-      prompt: editingChallenge.prompt,
-      options: editingChallenge.options,
-      correct_index: Number(editingChallenge.correct_index),
-      explanation: editingChallenge.explanation,
-      hint: editingChallenge.hint,
-      points: Number(editingChallenge.points)
-    });
-
-    setEditingChallenge(null);
-    setMsg('Reto actualizado correctamente.');
-    await loadContent();
-  } catch (err) {
-    setError(err.message);
-  } finally {
-    setLoading(false);
-  }
-}
-.3
-
   const filteredUsers = users.filter(user => {
     const text = `${user.full_name} ${user.username}`.toLowerCase();
 
@@ -275,7 +216,6 @@ async function saveChallenge() {
       setError('');
       setMsg('');
       setEditingUser(null);
-      setEditingChallenge(null);
     }}
   >
     Inicio
@@ -287,7 +227,6 @@ async function saveChallenge() {
       setTab('users');
       setError('');
       setMsg('');
-      setEditingChallenge(null);
     }}
   >
     Usuarios
@@ -300,7 +239,6 @@ async function saveChallenge() {
       setError('');
       setMsg('');
       setEditingUser(null);
-      setEditingChallenge(null);
     }}
   >
     Contenidos
@@ -711,221 +649,7 @@ async function saveChallenge() {
 
       {/* GESTIÓN DE CONTENIDOS */}
       {tab === 'content' && (
-        <div className="card">
-          <h3>Biblioteca de contenidos</h3>
-
-          {!content ? (
-            <p style={{ color: 'var(--muted)' }}>
-              Cargando niveles y retos...
-            </p>
-          ) : (
-            <>
-              <p style={{ color: 'var(--muted)' }}>
-                Administra los niveles y las preguntas de los retos educativos.
-              </p>
-
-              {content.levels.map(level => (
-                <div key={level.id} style={{ marginBottom: 20 }}>
-                  <h3>
-                    {level.title}
-                    <span className="tag" style={{ marginLeft: 10 }}>
-                      {level.game_id}
-                    </span>
-                  </h3>
-
-                  {content.challenges
-                    .filter(challenge => challenge.level_id === level.id)
-                    .map(challenge => (
-                      <div
-                        key={challenge.id}
-                        className="card"
-                        style={{ margin: '10px 0' }}
-                      >
-                      
-{editingChallenge?.id === challenge.id ? (
-  <div className="challenge-editor">
-
-    <h4>Editar reto educativo</h4>
-
-    <label>Pregunta</label>
-    <textarea
-      value={editingChallenge.prompt}
-      onChange={e =>
-        setEditingChallenge(v => ({
-          ...v,
-          prompt: e.target.value
-        }))
-      }
-    />
-
-    <label>Opciones de respuesta</label>
-
-    {(editingChallenge.options || []).map((option, index) => (
-      <div key={index} className="option-editor">
-        <input
-          value={option}
-          onChange={e => {
-            const options = [...editingChallenge.options];
-            options[index] = e.target.value;
-
-            setEditingChallenge(v => ({
-              ...v,
-              options
-            }));
-          }}
-          placeholder={`Opción ${index + 1}`}
-        />
-
-        <label className="correct-option">
-          <input
-            type="radio"
-            name={`correct-${challenge.id}`}
-            checked={Number(editingChallenge.correct_index) === index}
-            onChange={() =>
-              setEditingChallenge(v => ({
-                ...v,
-                correct_index: index
-              }))
-            }
-          />
-          Respuesta correcta
-        </label>
-
-        <button
-          type="button"
-          className="btn ghost"
-          disabled={editingChallenge.options.length <= 2}
-          onClick={() => {
-            const options = editingChallenge.options.filter(
-              (_, i) => i !== index
-            );
-
-            let correct = Number(editingChallenge.correct_index);
-
-            if (correct === index) {
-              correct = 0;
-            } else if (correct > index) {
-              correct--;
-            }
-
-            setEditingChallenge(v => ({
-              ...v,
-              options,
-              correct_index: correct
-            }));
-          }}
-        >
-          Quitar
-        </button>
-      </div>
-    ))}
-
-    <button
-      type="button"
-      className="btn ghost"
-      disabled={editingChallenge.options.length >= 6}
-      onClick={() =>
-        setEditingChallenge(v => ({
-          ...v,
-          options: [...v.options, '']
-        }))
-      }
-    >
-      + Agregar opción
-    </button>
-
-    <label>Explicación de la respuesta</label>
-    <textarea
-      value={editingChallenge.explanation || ''}
-      onChange={e =>
-        setEditingChallenge(v => ({
-          ...v,
-          explanation: e.target.value
-        }))
-      }
-    />
-
-    <label>Pista para el estudiante</label>
-    <textarea
-      value={editingChallenge.hint || ''}
-      onChange={e =>
-        setEditingChallenge(v => ({
-          ...v,
-          hint: e.target.value
-        }))
-      }
-    />
-
-    <label>Puntos del reto</label>
-    <input
-      type="number"
-      min="1"
-      max="1000"
-      value={editingChallenge.points}
-      onChange={e =>
-        setEditingChallenge(v => ({
-          ...v,
-          points: Number(e.target.value)
-        }))
-      }
-    />
-
-    <div className="btns">
-      <button
-        type="button"
-        className="btn ghost"
-        onClick={() => setEditingChallenge(null)}
-      >
-        Cancelar
-      </button>
-
-      <button
-        type="button"
-        className="btn primary"
-        disabled={loading}
-        onClick={saveChallenge}
-      >
-        {loading ? 'Guardando...' : 'Guardar cambios'}
-      </button>
-    </div>
-
-  </div>
-) : (
-
-                          <div style={{
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
-                            gap: 12
-                          }}>
-                            <div>
-                              <strong>{challenge.prompt}</strong>
-                              <p style={{
-                                color: 'var(--muted)',
-                                fontSize: 13
-                              }}>
-                                {challenge.points} puntos
-                              </p>
-                            </div>
-
-                            <button
-                              className="btn ghost"
-                              type="button"
-                              onClick={() =>
-                                setEditingChallenge({ ...challenge })
-                              }
-                            >
-                              Editar
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                </div>
-              ))}
-            </>
-          )}
-        </div>
+        <AdminContentManager content={content} onReload={loadContent} />
       )}
     </div>
   );

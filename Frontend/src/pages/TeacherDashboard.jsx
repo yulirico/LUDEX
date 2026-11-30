@@ -25,15 +25,26 @@ export default function TeacherDashboard() {
   const [group, setGroup] = useState('');
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [error, setError] = useState('');
+  const [reload, setReload] = useState(0);
 
   useEffect(() => {
+    let active = true;
     setData(null);
+    setDetail(null);
     setError('');
 
     api.teacherSummary(group || null)
-      .then(setData)
-      .catch(() => setError('No fue posible cargar el resumen del grupo.'));
-  }, [group]);
+      .then(result => {
+        if (active) setData(result);
+      })
+      .catch(() => {
+        if (active) setError('No fue posible cargar el resumen del grupo.');
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [group, reload]);
 
   async function openDetail(id) {
     setLoadingDetail(true);
@@ -57,7 +68,7 @@ export default function TeacherDashboard() {
     return (
       <main className="page teacher-page">
         <div className="teacher-error">{error}</div>
-        <button className="btn" onClick={() => setGroup(group)}>
+        <button className="btn" onClick={() => setReload(value => value + 1)}>
           Volver a intentar
         </button>
       </main>
@@ -67,7 +78,7 @@ export default function TeacherDashboard() {
   const students = data.students || [];
 
   const studentsWithData = students.filter(
-    student => student.accuracy_percent !== null
+    student => student.activity_count > 0
   );
 
   const studentsNeedingSupport = students.filter(
@@ -84,6 +95,10 @@ export default function TeacherDashboard() {
   const completedLevels = students.reduce(
     (total, student) => total + student.completed_levels, 0
   );
+  const activityCount = students.reduce(
+    (total, student) => total + (student.activity_count || 0), 0
+  );
+  const activitySummary = data.activity_summary || {};
 
   return (
     <main className="page teacher-page">
@@ -190,7 +205,7 @@ export default function TeacherDashboard() {
           <div>
             <span>Estudiantes con actividad</span>
             <strong>{studentsWithData.length}</strong>
-            <small>Con intentos registrados</small>
+            <small>Con actividad educativa registrada</small>
           </div>
         </article>
 
@@ -222,7 +237,45 @@ export default function TeacherDashboard() {
           <div className="teacher-followup-item">
             <strong>{students.length - studentsWithData.length}</strong>
             <span>Sin actividad registrada</span>
-            <small>Aún no tienen intentos</small>
+            <small>Aún no registran actividades educativas</small>
+          </div>
+
+          <div className="teacher-followup-item">
+            <strong>{activityCount}</strong>
+            <span>Actividades registradas</span>
+            <small>Retos, prácticas, biblioteca y descubrimiento</small>
+          </div>
+
+          <div className="teacher-followup-item">
+            <strong>{activitySummary.practice_sessions || 0}</strong>
+            <span>Prácticas completadas</span>
+            <small>
+              Precisión:{' '}
+              {activitySummary.practice_accuracy_percent == null
+                ? 'sin datos'
+                : `${activitySummary.practice_accuracy_percent}%`}
+            </small>
+          </div>
+
+          <div className="teacher-followup-item">
+            <strong>{activitySummary.library_lessons_completed || 0}</strong>
+            <span>Lecciones de biblioteca</span>
+            <small>Completadas por el grupo</small>
+          </div>
+
+          <div className="teacher-followup-item">
+            <strong>
+              {activitySummary.discovery_correct_attempts || 0}
+              {' / '}
+              {activitySummary.discovery_attempts || 0}
+            </strong>
+            <span>Descubrimiento</span>
+            <small>
+              Precisión:{' '}
+              {activitySummary.discovery_accuracy_percent == null
+                ? 'sin datos'
+                : `${activitySummary.discovery_accuracy_percent}%`}
+            </small>
           </div>
         </div>
 
@@ -258,6 +311,7 @@ export default function TeacherDashboard() {
                 <th>Estudiante</th>
                 <th>Niveles</th>
                 <th>Puntos</th>
+                <th>Actividades</th>
                 <th>Aciertos</th>
                 <th>Estado</th>
               </tr>
@@ -280,6 +334,8 @@ export default function TeacherDashboard() {
 
                   <td>{student.total_points}</td>
 
+                  <td>{student.activity_count || 0}</td>
+
                   <td>
                     {student.accuracy_percent === null
                       ? '—'
@@ -292,7 +348,7 @@ export default function TeacherDashboard() {
 
               {students.length === 0 && (
                 <tr>
-                  <td colSpan="5">
+                  <td colSpan="6">
                     No hay estudiantes registrados en este grupo.
                   </td>
                 </tr>
@@ -361,6 +417,36 @@ export default function TeacherDashboard() {
             </div>
           </div>
 
+          <div className="teacher-detail-stats">
+            <div>
+              <span>Prácticas completadas</span>
+              <strong>{detail.activity_summary?.practice_sessions || 0}</strong>
+            </div>
+
+            <div>
+              <span>Precisión de práctica</span>
+              <strong>
+                {detail.activity_summary?.practice_accuracy_percent == null
+                  ? '—'
+                  : `${detail.activity_summary.practice_accuracy_percent}%`}
+              </strong>
+            </div>
+
+            <div>
+              <span>Lecciones de biblioteca</span>
+              <strong>{detail.activity_summary?.library_lessons_completed || 0}</strong>
+            </div>
+
+            <div>
+              <span>Descubrimiento</span>
+              <strong>
+                {detail.activity_summary?.discovery_correct_attempts || 0}
+                {' / '}
+                {detail.activity_summary?.discovery_attempts || 0}
+              </strong>
+            </div>
+          </div>
+
           {detail.diagnostic && (
             <p className="teacher-diagnostic">
               Diagnóstico inicial:
@@ -414,6 +500,49 @@ export default function TeacherDashboard() {
                     </td>
                   </tr>
                 ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Actividad educativa reciente</h3>
+
+          <div className="teacher-table-wrapper">
+            <table className="teacher-table">
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Actividad</th>
+                  <th>Resultado</th>
+                  <th>Fecha</th>
+                </tr>
+              </thead>
+              <tbody>
+                {detail.report.recent_activities.map((activity, index) => {
+                  const typeLabels = {
+                    challenge: 'Reto',
+                    practice: 'Práctica',
+                    discovery: 'Descubrimiento',
+                    library: 'Biblioteca'
+                  };
+                  const result = activity.correct == null
+                    ? activity.activity_type === 'practice' && activity.total_count > 0
+                      ? `${activity.correct_count} de ${activity.total_count} correctas`
+                      : 'Completada'
+                    : activity.correct
+                      ? 'Correcto'
+                      : 'Revisar';
+                  return (
+                    <tr key={`${activity.activity_type}-${activity.occurred_at}-${index}`}>
+                      <td>{typeLabels[activity.activity_type] || activity.activity_type}</td>
+                      <td>{activity.title || 'Actividad'}</td>
+                      <td>{result}</td>
+                      <td>{new Date(activity.occurred_at).toLocaleString('es-ES')}</td>
+                    </tr>
+                  );
+                })}
+                {detail.report.recent_activities.length === 0 && (
+                  <tr><td colSpan="4">No hay actividad registrada.</td></tr>
+                )}
               </tbody>
             </table>
           </div>

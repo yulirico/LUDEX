@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api';
 
 const CATEGORIES = [
@@ -40,6 +40,17 @@ export default function DiscoveryZone() {
 
   const [result, setResult] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  const categories = useMemo(() => {
+    const categoryIds = [...new Set(activities.map(activity => activity.category))];
+    return categoryIds.map(id => CATEGORIES.find(category => category.id === id) || ({
+      id,
+      icon: '✨',
+      title: id.charAt(0).toUpperCase() + id.slice(1),
+      description: 'Explora actividades educativas de esta categoría.',
+      color: 'discovery-logic',
+      message: '¡Explora y aprende con cada desafío!'
+    }));
+  }, [activities]);
 
   async function loadActivities() {
     try {
@@ -154,7 +165,7 @@ export default function DiscoveryZone() {
           <h2>¿Qué quieres explorar hoy?</h2>
 
           <div className="discovery-grid">
-            {CATEGORIES.map(category => {
+            {categories.map(category => {
               const categoryCount = activities.filter(
                 activity => activity.category === category.id
               ).length;

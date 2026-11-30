@@ -192,6 +192,64 @@ const db = {
          UNIQUE(user_id, lesson_id)
       );
 
+      CREATE TABLE IF NOT EXISTS practice_questions (
+        id TEXT PRIMARY KEY,
+        level_id TEXT NOT NULL REFERENCES levels(id),
+        order_index INTEGER NOT NULL,
+        prompt TEXT NOT NULL,
+        options TEXT NOT NULL,
+        correct_index INTEGER NOT NULL,
+        explanation TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS practice_results (
+        id SERIAL PRIMARY KEY,
+        user_id INTEGER NOT NULL REFERENCES users(id),
+        level_id TEXT NOT NULL REFERENCES levels(id),
+        activity_type TEXT NOT NULL CHECK(activity_type IN ('quiz','chess','domino')),
+        correct_count INTEGER NOT NULL DEFAULT 0,
+        total_questions INTEGER NOT NULL DEFAULT 0,
+        completed_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+      );
+
+      CREATE TABLE IF NOT EXISTS discovery_activities (
+        id TEXT PRIMARY KEY,
+        category TEXT NOT NULL,
+        title TEXT NOT NULL,
+        prompt TEXT NOT NULL,
+        options TEXT NOT NULL,
+        correct_index INTEGER NOT NULL,
+        explanation TEXT NOT NULL,
+        points INTEGER NOT NULL DEFAULT 10,
+        is_active BOOLEAN NOT NULL DEFAULT TRUE
+      );
+
+      CREATE TABLE IF NOT EXISTS library_lessons (
+        id TEXT PRIMARY KEY,
+        category TEXT NOT NULL,
+        icon TEXT NOT NULL,
+        title TEXT NOT NULL,
+        description TEXT NOT NULL,
+        level TEXT NOT NULL,
+        time TEXT NOT NULL,
+        color TEXT NOT NULL,
+        content TEXT NOT NULL,
+        question TEXT NOT NULL,
+        answers TEXT NOT NULL,
+        correct_answer TEXT NOT NULL,
+        explanation TEXT NOT NULL,
+        is_active BOOLEAN NOT NULL DEFAULT TRUE
+      );
+
+      CREATE TABLE IF NOT EXISTS student_point_rewards (
+        user_id INTEGER NOT NULL REFERENCES users(id),
+        source_type TEXT NOT NULL CHECK(source_type IN ('challenge','discovery')),
+        source_id TEXT NOT NULL,
+        points INTEGER NOT NULL,
+        awarded_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (user_id, source_type, source_id)
+      );
+
       -- Dificultad progresiva para los retos
 ALTER TABLE challenges
 ADD COLUMN IF NOT EXISTS difficulty TEXT NOT NULL DEFAULT 'basic'

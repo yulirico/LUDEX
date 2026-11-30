@@ -1,11 +1,32 @@
 
 const express = require('express');
-const { requireAuth } = require('../auth');
+const { requireAuth } = require('../middleware/auth');
 const { responderLudi } = require('../services/ludiService');
 
 const router = express.Router();
+const chatAttempts = new Map();
 
-router.post('/chat', requireAuth, async (req, res) => {
+router.use(requireAuth, (req, res, next) => {
+  const key = String(req.user.id);
+  const now = Date.now();
+  const record = chatAttempts.get(key);
+
+  if (!record || record.resetAt <= now) {
+    chatAttempts.set(key, { count: 1, resetAt: now + 60 * 1000 });
+    return next();
+  }
+
+  if (record.count >= 20) {
+    return res.status(429).json({
+      error: 'Ludi está recibiendo muchas preguntas. Espera un minuto e inténtalo nuevamente.'
+    });
+  }
+
+  record.count += 1;
+  next();
+});
+
+router.post('/chat', async (req, res) => {
   try {
     const { message, history = [] } = req.body;
 

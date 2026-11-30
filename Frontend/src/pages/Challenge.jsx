@@ -55,7 +55,13 @@ export default function Challenge() {
     setSubmitting(true);
     setError('');
     try {
-      await api.advanceStage(levelId);
+      const [result, levelData] = await Promise.all([
+        api.levelResults(levelId),
+        api.level(levelId)
+      ]);
+      if (levelData.progress.stage === 'challenge' && result.score_percent >= 60) {
+        await api.advanceStage(levelId);
+      }
       navigate(`/nivel/${levelId}/resultados`);
     } catch (err) {
       setError(err.message);

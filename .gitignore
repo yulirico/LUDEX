@@ -5,3 +5,4 @@ Frontend/dist/
 Backend/data/*.db
 Backend/data/*.db-shm
 Backend/data/*.db-wal
+respaldo_ludex_local.sql
