@@ -1,6 +1,27 @@
 
 let aiClient = null;
 
+async function withTimeout(promise, milliseconds) {
+  let timeoutId;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise((_, reject) => {
+        timeoutId = setTimeout(
+          () => reject(new Error(`Gemini excedió el tiempo limite de ${milliseconds / 1000} segundos.`)),
+          milliseconds
+        );
+      })
+    ]);
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+function isTransientGeminiError(error) {
+  const code = error?.status || error?.code || error?.error?.code;
+  return code === 429 || code === 503 || code === 'UNAVAILABLE';
+}
+
 async function getAIClient() {
   if (aiClient) return aiClient;
 
@@ -20,6 +41,12 @@ async function getAIClient() {
 
 async function responderLudi(message, history = []) {
   const ai = await getAIClient();
+  const configuredModel = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
+  const fallbackModels = (process.env.GEMINI_FALLBACK_MODELS || 'gemini-3.1-flash-lite')
+    .split(',')
+    .map(model => model.trim())
+    .filter(Boolean);
+  const models = [...new Set([configuredModel, ...fallbackModels])];
 
   const historialSeguro = history
     .slice(-10)
@@ -41,11 +68,15 @@ async function responderLudi(message, history = []) {
     }
   ];
 
-  const response = await ai.models.generateContent({
-    model: 'gemini-3.8-flash',
-    contents,
-    config: {
-      systemInstruction: `
+  let lastError;
+  for (const model of models) {
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        const response = await withTimeout(ai.models.generateContent({
+          model,
+          contents,
+          config: {
+            systemInstruction: `
         Eres Ludi, el amigo virtual y tutor educativo de LUDEX.
 
         Tu misión es ayudar a resolver las dudas de los estudiantes.
@@ -63,14 +94,23 @@ async function responderLudi(message, history = []) {
         - Si no sabes algo, reconócelo.
         - Mantén las conversaciones relacionadas con el aprendizaje y el uso de LUDEX.
       `,
-       temperature: 0.7,
-         thinkingConfig: {
-        thinkingLevel: 'LOW'
-    }
-     }
-});
+            temperature: 0.7
+          }
+        }), 25000);
 
-  return response.text || '¡Ups! No pude preparar una respuesta. ¿Intentamos nuevamente?';
+        return response.text || '¡Ups! No pude preparar una respuesta. ¿Intentamos nuevamente?';
+      } catch (error) {
+        lastError = error;
+        if (isTransientGeminiError(error) && attempt < 2) {
+          await new Promise(resolve => setTimeout(resolve, 750 * (attempt + 1)));
+          continue;
+        }
+        break;
+      }
+    }
+  }
+
+  throw lastError;
 }
 
-module.exports = { responderLudi };
+module.exports = { responderLudi, isTransientGeminiError, withTimeout };

@@ -43,7 +43,8 @@ export default function VirtualAssistant() {
         ...updatedMessages,
         {
           role: 'model',
-          text: '¡Ups! No pude responder en este momento. Inténtalo nuevamente. 😊'
+          text: error?.message
+            || '¡Ups! No pude responder en este momento. Inténtalo nuevamente. 😊'
         }
       ]);
 
